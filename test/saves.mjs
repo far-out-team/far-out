@@ -1,0 +1,22 @@
+// Plays the version with the walk-in museum, swaps in this version at the same address, and checks that nothing was lost: node test/saves.mjs [phone]
+import{execSync,spawn}from'node:child_process';import fs from'node:fs';import os from'node:os';import path from'node:path';
+const ph=process.argv.includes('phone'),port=ph?10042:10041;process.env.SITE=`http://127.0.0.1:${port}/`;const{open,join,run,errs,sleep,lab}=await import('./lib.mjs');
+const old=fs.mkdtempSync(path.join(os.tmpdir(),'farout-old-'));execSync(`git archive -o "${path.join(old,'o.tar')}" 871dfe2 public server.mjs package.json`);execSync('tar -xf o.tar',{cwd:old});if(fs.existsSync('node_modules'))fs.symlinkSync(path.resolve('node_modules'),path.join(old,'node_modules'),'junction');
+let sv;const serve=async cwd=>{if(sv){sv.kill();await sleep(700)}sv=spawn(process.execPath,['server.mjs'],{cwd,env:{...process.env,PORT:port},stdio:'ignore'});await sleep(1500)};process.on('exit',()=>{sv?.kill();try{fs.unlinkSync(path.join(old,'node_modules'))}catch{}try{fs.rmSync(old,{recursive:true,force:true})}catch{}});
+let bad=0;const ok=(n,v)=>{if(!v)bad++;console.log(v?'ok  ':'BAD ',n)};
+await serve(old);run(async()=>{const a=await open('',ph?{w:390,h:800,mobile:true}:{});await join(a,'Tester',1);
+const go=async()=>{await a.ev("__hub.goIn(LABS.find(l=>l.id=='animals'))");await a.wait("lab?.classList.contains('ready')",45000)},c=s=>lab(a,`document.querySelector(${JSON.stringify(s)}).click()`),mem=async()=>JSON.parse(await lab(a,"localStorage.getItem('unnatural-selection-1')")),
+back=async()=>{await a.ev("location.reload();1").catch(()=>{});await sleep(1500);await a.wait("window.__hub&&Player.me.canSignIn&&!/Checking/.test(acctline.textContent)",30000);await a.ev("document.body.classList.contains('play')||document.getElementById('solo').click()");await sleep(1200);await go()},
+rx=id=>lab(a,`(()=>{const b=document.createElement('button');b.dataset.rx=${JSON.stringify(id)};document.body.append(b);b.click();b.remove()})()`);
+await go();
+// in the museum version: name one animal, start an own build, then change the lion
+const w=await lab(a,`(()=>{for(const c of REAL){const a={...blank(),...clean({name:c.name,home:c.home,a:c.a}).a};if(!assess(a,c.home,true).ok)continue;for(const o of['bushy','balance','plain','none']){if(a.tail!=o&&assess({...a,tail:o},c.home,true).ok)return c.id+'|'+o}}})()`),[id,t]=w.split('|');await rx(id);await c('#tabs [data-t=tail]');await c(`#opts [data-o=${t}]`);await c('#release');await a.wait("!!document.querySelector('#lab iframe').contentDocument.getElementById('nm')",5000);await lab(a,"nm.value='Old friend';document.getElementById('nameform').requestSubmit()");await sleep(2500);await c('[data-w]');await sleep(800);
+await c('[data-v=lab]');await c('#tabs [data-t=musc]');await c('#opts [data-o=strong]');await rx('wild-Lion');await c('#tabs [data-t=skin]');await c('#opts [data-o=feathers]');await sleep(2500);let m=await mem();ok('museum version holds a lion being changed, an own build and a named animal',m.g.from=='Lion'&&m.kept?.a.musc=='strong'&&m.mine[0]?.name=='Old friend');
+await serve(process.cwd());await back();await sleep(1500);
+const good=m=>!m.g.from&&m.g.a.musc=='strong'&&!m.kept&&!m.tour&&m.mine.some(x=>x.name=='Old friend')&&m.mine.filter(x=>x.name=='Changed lion'&&x.a.skin=='feathers').length==1;
+ok('opens in the lab, no museum anywhere',await lab(a,"document.querySelector('nav [aria-current]').textContent=='Lab'&&!/museum/i.test(document.body.innerText)"));await a.shot('test/v-lab'+(ph?'-p':'')+'.png');
+for(const v of['world','cage','fight','zoo']){await c(`[data-v=${v}]`);await sleep(v=='world'?3500:1200);ok('opens '+v,await lab(a,`!document.getElementById('${v}').hidden`));if(v=='world')await a.shot('test/v-world'+(ph?'-p':'')+'.png')}
+ok('both animals are in the gallery',await lab(a,"/Changed lion/.test(zlist.textContent)&&/Old friend/.test(zlist.textContent)"));await c('[data-v=lab]');m=await mem();ok('own build is back on the bench, nothing doubled',good(m));if(!good(m))console.log(JSON.stringify({f:m.g.from,mu:m.g.a.musc,k:!!m.kept,t:!!m.tour,mine:m.mine.map(x=>x.name)}));
+await sleep(2500);await back();await c('[data-v=world]');await sleep(500);await c('[data-v=lab]');m=await mem();ok('still so after another reload',good(m));
+await c('#release');await sleep(400);ok('release works',/gener|surviv/i.test(await lab(a,"document.getElementById('report').innerText")));
+console.log('errors',errs(a),bad?'FAILED '+bad:'all good')},110000)

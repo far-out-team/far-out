@@ -37,12 +37,12 @@ body:not(.play) .hud{display:none!important}
 <div id="brand" class="hud"><h2>Far Out</h2><p id="who" role="status"></p></div>
 <div id="top" class="bar hud"><button id="talkb">Chat</button><button data-sheet="map">Map</button><button data-sheet="people">Lobby</button><button data-sheet="you">You</button><button id="acct">Sign in</button><button id="snd" aria-pressed="false">Sound</button></div>
 <div id="log" class="hud" aria-live="polite"></div><div id="toast" role="status"></div>
-<section id="goal" class="paper cut hud" aria-label="What to do first" hidden><h3>Start at the museum</h3><p id="goalp"></p><div><button class="go" id="goalgo">Take me there</button><button id="goalx">Not now</button></div></section>
+<section id="goal" class="paper cut hud" aria-label="What to do first" hidden><h3>Start with Unnatural Selection</h3><p id="goalp"></p><div><button class="go" id="goalgo">Take me there</button><button id="goalx">Not now</button></div></section>
 <button id="enter" class="go hud" hidden></button>
 <div id="dock" class="hud"><div id="emo" role="group" aria-label="Gestures"></div><form id="chat"><input type="text" id="msg" maxlength="120" placeholder="Press Enter to talk to people nearby" aria-label="Message" autocomplete="off"><button class="go">Say it</button></form></div>
 <div id="stick" class="hud" aria-hidden="true"><i></i></div><button id="jump" class="go hud">Jump</button>
 <aside id="sheet" class="paper cut" hidden></aside>
-<form id="start" class="paper cut"><h1>Far Out</h1><p id="intro">Walk into a museum of real animals, change their bodies and see if they survive. Then build your own and battle a friend.</p>
+<form id="start" class="paper cut"><h1>Far Out</h1><p id="intro">Build an animal from the bones up and see if it survives in the wild. Then battle a friend with it.</p>
 <fieldset id="whos" class="pick" hidden><legend>Who’s playing?</legend><div id="wholist"></div></fieldset><label class="pick" id="nmrow"><span>Your name</span><input type="text" id="nm" maxlength="18" autocomplete="nickname" placeholder="What should people call you?"></label><p id="acctline" role="status">Checking for your account…</p><div id="looks" style="display:grid;gap:12px"></div><button class="go" id="land">Land on the planet</button><button id="solo" hidden>Play alone</button></form>
 <div id="lab" aria-live="polite"><div id="load"><h2 id="ln"></h2><p id="ll"></p><i></i><button id="cancel">Back outside</button></div></div>
 <script src="shared/three.min.js"></script><script src="shared/alien.js"></script><script src="labs/labs.js"></script><script src="shared/carried.js"></script><script src="shared/rooms.js"></script><script src="shared/player.js"></script><script src="shared/match.js"></script><script src="shared/net.js"></script><script src="hub/museum.js"></script><script src="hub/world.js"></script><script src="hub/lobby.js"></script><script src="hub/main.js"></script>
