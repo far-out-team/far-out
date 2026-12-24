@@ -278,12 +278,13 @@ function cage(x,y,id){
 const clamp01=x=>Math.max(.06,Math.min(.92,x));
 
 // Anything read back from the shared world is rebuilt from known values only.
+const HEX=/^#[0-9a-f]{6}$/i;
 function clean(d){
  if(!d||!d.a||!BIOMES[d.home])return null;const a=blank();
  for(const k in SLOTS)if(k!='size'&&SLOTS[k][1][d.a[k]])a[k]=String(d.a[k]);
  a.size=Math.max(0,Math.min(5,Math.round(+d.a.size||0)));a.color=COLORS[d.a.color]?+d.a.color:0;
  a.extras=(Array.isArray(d.a.extras)?d.a.extras:[]).filter((x,i,l)=>EXTRAS[x]&&l.indexOf(x)==i);
- if(Array.isArray(d.a.extras)&&d.a.extras.includes('hollow'))a.bone='hollow';if(!a.musc)a.musc='balanced';if(!a.diet)a.diet=a.mouth=='grazer'?'herbivore':a.mouth=='fangs'?'carnivore':'omnivore';if(PATTERNS[d.a.pat])a.pat=String(d.a.pat);if(HAIR[d.a.hair])a.hair=String(d.a.hair);for(const k in REGIONS){const n=d.a.pal?.[k];if(Number.isInteger(n)&&COLORS[n])a.pal[k]=n}
+ if(Array.isArray(d.a.extras)&&d.a.extras.includes('hollow'))a.bone='hollow';if(!a.musc)a.musc='balanced';if(!a.diet)a.diet=a.mouth=='grazer'?'herbivore':a.mouth=='fangs'?'carnivore':'omnivore';if(PATTERNS[d.a.pat])a.pat=String(d.a.pat);if(HAIR[d.a.hair])a.hair=String(d.a.hair);for(const k in REGIONS){const n=d.a.pal?.[k];if(Number.isInteger(n)&&COLORS[n]||HEX.test(n))a.pal[k]=n}if(HEX.test(d.a.pc))a.pc=d.a.pc;
  a.invs=(Array.isArray(d.a.invs)?d.a.invs:d.a.inv?[d.a.inv]:[]).slice(0,6).map(cleanInv);if(d.a.ad&&typeof d.a.ad=='object')for(const k in ADAPT)for(const o of ADAPT[k]){const n=Math.round(+d.a.ad[k+'.'+o[0]]||0);if(n>0&&hasTrait(a,k))a.ad[k+'.'+o[0]]=Math.min(ADMAX,n)}
  return{name:String(d.name||'Nameless').slice(0,28),home:d.home,a,at:+d.at||0}}
 const LOOKS=['spikes','tentacles','crystal','flame','eye','wheel'];
