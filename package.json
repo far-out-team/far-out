@@ -1,1 +1,1 @@
-{"name":"far-out","version":"1.0.0","private":true,"type":"module","engines":{"node":">=20"},"scripts":{"start":"node server.mjs"},"dependencies":{"ws":"^8.18.0"},"devDependencies":{"wrangler":"^4.177.0"}}
+{"name": "far-out-game","version":"1.0.0","private":true,"type":"module","engines":{"node":">=20"},"scripts":{"start":"node server.mjs"},"dependencies":{"ws":"^8.18.0"},"devDependencies":{"wrangler":"^4.177.0"}}
