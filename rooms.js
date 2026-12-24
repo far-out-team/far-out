@@ -27,7 +27,7 @@
    async leave(){if(gone)return;say?.({r:name,p:peer,d:null});gone=true;clearTimeout(timer);here.delete(R)}};
   here.add(R);return R}
  const secret=make(20),line=on=>{net=on;problem=on?'':'connecting';for(const f of[...lines])call(f,on);changed()};
- function connect(){const w=ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host+'/room');const slow=setTimeout(()=>w.close(),75000);
+ function connect(){const w=ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host+'/room',['far-out','r-'+code]);const slow=setTimeout(()=>w.close(),75000);
   w.onopen=()=>w.send('join|'+code+'|'+secret);
   w.onmessage=e=>{if(w!==ws||typeof e.data!='string')return;const m=e.data,a=m.indexOf('|'),b=m.indexOf('|',a+1),from=m.slice(0,a),k=m.slice(a+1,b);let o;try{o=JSON.parse(m.slice(b+1))}catch{return}
    if(from){const w=roomsOf(from);if(k=='card'){keep(o);return}if(k!='s'||!o||typeof o.r!='string'||typeof o.p!='string'||o.r.length>48||o.p.length>20)return;if(o.d&&typeof o.d=='object'){if(!w.rooms.has(o.p)&&w.rooms.size>=12)w.rooms.delete(w.rooms.keys().next().value);w.rooms.set(o.p,{r:o.r,d:o.d})}else w.rooms.delete(o.p);changed(o.r);return}
