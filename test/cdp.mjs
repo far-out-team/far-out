@@ -1,3 +1,4 @@
+import os0 from'os';try{os0.setPriority(0,os0.constants.priority.PRIORITY_BELOW_NORMAL)}catch{}
 import{spawn}from'child_process';import fs from'fs';import os from'os';import path from'path';
 export async function launch(){const dir=fs.mkdtempSync(path.join(process.env.TEMP||os.tmpdir(),'fo-chrome-'));const ch=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new',...(process.env.MAP?['--host-resolver-rules=MAP '+process.env.MAP]:[]),'--remote-debugging-port=0','--user-data-dir='+dir,'--no-first-run','--window-size=1280,760','--enable-unsafe-swiftshader','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','about:blank'],{stdio:['ignore','ignore','pipe']});
  const ws=await new Promise((ok,no)=>{let b='';ch.stderr.on('data',d=>{b+=d;const m=b.match(/ws:\/\/\S+/);if(m)ok(m[0])});setTimeout(()=>no(new Error('no chrome '+b)),20000)});
