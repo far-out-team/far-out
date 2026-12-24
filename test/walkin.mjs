@@ -1,0 +1,7 @@
+// Walks with the W key from three spots through the jaws and into the museum, then comes back out and steps away: node test/walkin.mjs [w h]
+import{open,join,run,errs,sleep,lab}from'./lib.mjs';const[w=1280,h=760]=process.argv.slice(2).map(Number);
+run(async()=>{const a=await open('',{w,h,mobile:w<820});await join(a,'Tester',1);await sleep(5500);
+const key=(t,c)=>a.ev(`{const o={code:'${c}',key:'${c.at(-1).toLowerCase()}',bubbles:true};(document.activeElement||document.body).dispatchEvent(new KeyboardEvent('${t}',o))}1`),pos=()=>a.ev("[+__hub.at.x.toFixed(1),+__hub.at.z.toFixed(1),lab.classList.contains('open')]"),D=await a.ev("(()=>{const d=__hub.P.doors.find(d=>d.L.id=='animals');return[d.x,d.z]})()");
+for(const x of[0,-3,3]){await a.ev(`__hub.at.set(${x},__hub.P.ground(${x},9,-34),-34);__hub.set({yaw:${Math.atan2(x-D[0],-34-D[1])},pitch:.1,dist:9});document.activeElement.blur();1`);await key('keydown','KeyW');const s=Date.now();let p;while(Date.now()-s<20000){p=await pos();if(p[2])break;await sleep(150)}await key('keyup','KeyW');console.log(p[2]?'ok  ':'FAIL','from x',x,'ended',JSON.stringify(p),'door',JSON.stringify(D),Date.now()-s,'ms');
+if(!p[2]){await a.shot('test/w-stuck.png');continue}await a.wait("lab.classList.contains('ready')",45000);await a.ev("[...document.querySelectorAll('button')].find(b=>/Back outside/.test(b.textContent)).click();1");await sleep(2500);const q=await pos();await a.shot('test/w-out.png');console.log(!q[2]?'ok  ':'FAIL','came out at',JSON.stringify(q))}
+console.log(errs(a))},100000);

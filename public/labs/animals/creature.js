@@ -31,7 +31,8 @@ vec2 cells(vec3 x){vec3 i=floor(x),f=fract(x);float a=9.,b=9.;for(int z=-1;z<=1;
 let rampT=null;const ramp=()=>{if(!rampT){const v=[96,120,168,204,216],d=new Uint8Array(20);v.forEach((x,i)=>d.set([x,x,x,255],i*4));rampT=new THREE.DataTexture(d,5,1,THREE.RGBAFormat);rampT.minFilter=rampT.magFilter=THREE.LinearFilter;rampT.needsUpdate=true}return rampT};
 function mat(kind,a,U,o={}){
  const m=new THREE.MeshToonMaterial({vertexColors:true,side:o.side||THREE.FrontSide,gradientMap:ramp(),...(o.m||{})});
- const D={...(U.inst?{INST:1}:{}),SK:o.plain?9:(a.b||{}).skin?3:{scales:1,shell:1,moist:2,blubber:3,fur:4,feathers:5}[a.skin]||6,CAMO:+(a.extras.includes('camo')&&!(a.b||{}).nocamo&&a.skin!='feathers'),POIS:+a.extras.includes('poison'),FROST:+a.extras.includes('antifreeze'),KIND:{skin:0,shell:1,card:2,hard:3,scute:4,muscle:5}[kind]};
+ const D={...(U.inst?{INST:1}:{}),SK:o.plain?9:(a.b||{}).skin?3:{scales:1,shell:1,moist:2,blubber:3,fur:4,feathers:5}[a.skin]||6,CAMO:+(a.extras.includes('camo')&&!(a.b||{}).nocamo&&a.skin!='feathers'),POIS:+a.extras.includes('poison'),FROST:+a.extras.includes('antifreeze'),KIND:{skin:0,shell:1,card:2,hard:3,scute:4,muscle:5}[kind]};if(D.KIND)D.SK=9;if(D.KIND>1)D.CAMO=D.POIS=D.FROST=0;// parts that look the same share one shader, so fewer have to be prepared
+
  m.defines={...(m.defines||{}),...D,KG:(kind=='skin'||kind=='muscle'||kind=='card')?'1.':'0.'};m.customProgramCacheKey=()=>JSON.stringify(D)+kind;
  m.onBeforeCompile=s=>{for(const k in U)if(k!='inst')s.uniforms[k]=U[k];
   s.vertexShader=GLSL_ANIM+(kind=='shell'?'attribute float aS;varying float vS;\n':'')+s.vertexShader.replace('#include <begin_vertex>',`vP=position;vON=normal;vF=aB.y;vec3 transformed=animate(position-normal*uIn*KG);${kind=='shell'?`vS=aS;float L=aB.y*.04;vec3 cd=normalize(vec3(-.75,-.5,0.)-normal*dot(normal,vec3(-.75,-.5,0.))+1e-4);transformed+=(normal*aS+cd*aS*aS*.9)*L;`:''}`);
