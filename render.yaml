@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: far-out
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: 'off'

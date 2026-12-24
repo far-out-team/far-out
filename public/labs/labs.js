@@ -1,0 +1,11 @@
+/* The labs on the planet. To add one:
+   1. put its page in labs/<id>/index.html and load ../../shared/lab.js first in its <head>
+   2. give an entry here an id, name, line, page, place [x, z] and shape
+   duel names the match two people can play there. Give it only to a lab that calls Match.invited() when it opens.
+   Shapes: 'ribs', 'dome', 'pot', 'site' (a building site, for labs still to come). */
+const LABS=[
+ {id:'animals',name:'Unnatural Selection',line:'Build an animal that survives',page:'labs/animals/index.html',duel:'Animal fight',at:[-46,-30],shape:'ribs',glow:'#8dff9a'},
+ {id:'space',name:'Universe in a tank',line:'Change the rules of space and watch',page:'labs/space/index.html',duel:'Copy that world',at:[4,-62],shape:'dome',glow:'#8fb8ff'},
+ {id:'kitchen',name:'Recipe for Disaster',line:'Throw things in, see what you made',page:'labs/kitchen/index.html',duel:'Cook-off',at:[52,-26],shape:'pot',glow:'#ffb04a'},
+ {id:'soon1',name:'Under construction',line:'A new lab will open here',at:[56,34],shape:'site',glow:'#e6f564'},
+ {id:'soon2',name:'Under construction',line:'A new lab will open here',at:[-54,30],shape:'site',glow:'#e6f564'}];

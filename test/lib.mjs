@@ -1,0 +1,7 @@
+import{launch,sleep}from'./cdp.mjs';export{sleep};export const H=process.env.SITE||'http://127.0.0.1:'+(process.env.PORT||10000)+'/';export const all=[];
+export const errs=p=>p.errs.filter(e=>!/X3595|WebGLProgram|GPU stall/.test(e));
+const F="document.querySelector('#lab iframe').contentWindow";export const lab=(p,x)=>p.ev(`${F}.eval(${JSON.stringify(x)})`),lw=(p,x,ms)=>p.wait(`${F}.eval(${JSON.stringify(x)})`,ms);
+export async function open(hash='',o={}){const b=await launch(),p=await b.page(H+hash,o);p.b=b;all.push(p);await p.wait("window.__hub&&Player.me.canSignIn&&!/Checking/.test(acctline.textContent)",30000);return p}
+export async function join(p,who,solo){await p.ev(who.startsWith('old:')?`document.querySelector('[data-who="${who}"]').click()`:`nm.value='${who}'`);await p.ev("document.getElementById('"+(solo?'solo':'land')+"').click()");await p.wait("Player.me.signedIn&&document.body.classList.contains('play')",15000);return p}
+export const click=(p,re)=>p.ev(`(()=>{const b=[...document.querySelectorAll('button')].find(b=>${re}.test(b.textContent)&&b.getClientRects().length&&!b.disabled);if(!b)throw new Error('no button '+${JSON.stringify(String(re))});b.click()})()`);
+export const run=(f,ms=85000)=>{setTimeout(()=>{console.log('TOO LONG');process.exit(1)},ms).unref();return f().catch(async x=>{console.log('FAIL',x.message);for(const p of all)console.log(await p.ev("document.body.innerText.slice(0,500)").catch(()=>''),errs(p).slice(0,5))}).finally(async()=>{for(const p of all)await p.b.close();setTimeout(()=>process.exit(),900)})};

@@ -1,0 +1,18 @@
+/* One look for the whole planet: plum rooms, coral machines, bone paper, acid highlights. */
+:root{color-scheme:dark;--deep:#1c0718;--wall:#35102b;--rib:#53193c;--coral:#e4553a;--peach:#ff9c78;--bone:#ffeadb;--sand:#f6d3ba;--ink:#260a1c;--acid:#e6f564;--mint:#6fd8c0;--soft:#e3b3a4;
+ --head:"Chakra Petch",Figtree,system-ui,sans-serif;--body:Figtree,system-ui,sans-serif;--cut:12px}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--bone);font:16px/1.5 var(--body);overflow:hidden}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.06;margin:0;text-wrap:balance}p{margin:0}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px;padding:9px 16px;font-family:var(--head);font-weight:700;background:var(--rib);color:var(--bone);clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+button:hover{background:#74264f}button:disabled{opacity:.45;cursor:default}
+button.go{background:var(--coral);color:#fff}button.go:hover{background:#c8432b}
+button[aria-pressed=true]{background:var(--acid);color:var(--ink)}
+:focus-visible{outline:3px solid var(--acid);outline-offset:-3px}
+.paper{background:var(--bone);color:var(--ink)}.paper button:not(.go):not([aria-pressed=true]){background:var(--sand);color:var(--ink)}.paper :focus-visible{outline-color:var(--coral)}
+.cut{--k:20px;clip-path:polygon(var(--k) 0,100% 0,100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,0 100%,0 var(--k))}
+input[type=text]{min-height:46px;width:100%;border:2px solid #b98a7c;background:#fff8f2;color:var(--ink);padding:8px 13px;font-size:16px;border-radius:0}
+#exit{position:fixed;z-index:60;left:14px;top:14px;background:var(--acid);color:var(--ink)}#exit:hover{background:#f4ff9a}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

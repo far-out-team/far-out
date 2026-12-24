@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Far Out has moved</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:14px;padding:24px;background:#1c0718;color:#ffeadb;font:18px/1.5 system-ui,sans-serif}h1{margin:0}p{margin:0;max-width:34em}a{color:#e6f564;font-weight:700}</style></head>
+<body><h1>Far Out has moved</h1><p>Taking you there with your animals and progress. The first load can take up to a minute.</p><p><a id="go" href="NEW_ADDRESS">Go to the game</a></p>
+<script>
+// Hands this browser's progress to the new address in the link itself. The part after # is never sent to a server.
+let to='NEW_ADDRESS';const room=(location.hash.match(/^#room-([a-z0-9]{10})$/i)||[])[1];
+try{const D={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('far-out-')&&k!='far-out-friends'||k=='player-slot')D[k]=localStorage.getItem(k)}
+ if(D['far-out-players']){let s='';for(const b of new TextEncoder().encode(JSON.stringify(D)))s+=String.fromCharCode(b);to+='#bring-'+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')+(room?'.'+room.toLowerCase():'')}else if(room)to+='#room-'+room.toLowerCase()}catch{}
+document.getElementById('go').href=to;location.replace(to);
+</script></body></html>
