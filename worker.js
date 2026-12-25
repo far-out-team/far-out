@@ -3,7 +3,12 @@
    See server.mjs for the message format. The room code arrives in the WebSocket protocol list, so it stays out of addresses and logs. */
 import{DurableObject}from'cloudflare:workers';
 const MAX=12,GRACE=7000,BIG=420000;
-export default{async fetch(q,env){const u=new URL(q.url);if(u.pathname=='/healthz')return new Response('ok');if(u.pathname!='/room')return new Response('Not found',{status:404});
+// Phones only play a video, and players can only skip in it, if they can ask for a part of the file.
+const FILM='/trailer/far-out-trailer.mp4',film=async(q,env)=>{const h=new Headers(q.headers),want=/^bytes=(\d*)-(\d*)$/.exec(h.get('range')||'');h.delete('range');if(want)h.delete('if-none-match');const r=await env.ASSETS.fetch(new Request(q.url,{method:want?'GET':q.method,headers:h})),H=new Headers(r.headers);H.set('accept-ranges','bytes');
+ if(!want||r.status!=200||!want[1]&&!want[2])return new Response(r.body,{status:r.status,headers:H});
+ const b=await r.arrayBuffer(),n=b.byteLength,from=want[1]?+want[1]:Math.max(0,n-want[2]),to=want[1]&&want[2]?Math.min(+want[2],n-1):n-1;if(from>to){H.set('content-range','bytes */'+n);H.delete('content-length');return new Response(null,{status:416,headers:H})}
+ H.set('content-range',`bytes ${from}-${to}/${n}`);H.set('content-length',String(to-from+1));return new Response(q.method=='HEAD'?null:b.slice(from,to+1),{status:206,headers:H})};
+export default{async fetch(q,env){const u=new URL(q.url);if(u.pathname=='/healthz')return new Response('ok');if(u.pathname==FILM)return film(q,env);if(u.pathname!='/room')return new Response('Not found',{status:404});
  if(q.headers.get('upgrade')!='websocket')return new Response('This address is for the game.',{status:426});
  let host='';try{host=new URL(q.headers.get('origin')).host}catch{}if(host!==u.host)return new Response('No',{status:403});
  const code=(q.headers.get('sec-websocket-protocol')||'').split(',').map(s=>s.trim()).find(s=>/^r-[a-z0-9]{10}$/.test(s));if(!code)return new Response('No room',{status:400});
