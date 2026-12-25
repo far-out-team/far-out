@@ -3,7 +3,7 @@
    Match.open(game, fn)          live list of matches waiting for players: [{code, name, players, max, info}]. Returns "stop".
    Match.host(game, {max, info}) opens a match. Promise of a session. max is how many can play (default 2).
    Match.join(game, code)        joins by code. Promise of a session. Rejects with a message you can show.
-   Match.quick(game, {info, signal})  joins whoever is waiting, or waits for somebody. Resolves once there are two.
+   Match.quick(game, {info, signal, fits})  joins whoever is waiting, or waits for somebody. Resolves once there are two. fits(match) can skip some.
    Match.invite(game, code)      a link that brings a friend straight to this match, or '' where links can't do that.
    Match.invited(game)           the code from such a link, once, or ''.
    Match.watch(game, code)       watches a match as audience. Promise of a session that only listens (see below).
@@ -110,7 +110,7 @@
   lobby(game);max=max||lobby(game).list.find(m=>m.code==code)?.max||99;const s=await enter(game,code,{max,name}),t=Date.now();
   while(Date.now()-t<9000){const p=s.players();if(p.length>1&&!p[0].me&&p.some(x=>x.me)){await wait(250);if(s.players().some(x=>x.me))return s}await wait(150)}
   const full=s.players().length>1;s.leave();throw new Error(full?'That match is already full.':'No match with that code. '+((await reach())?.others?.()===0?window.ONLINE?'Nobody else is in your room right now.':'Nobody else is connected right now. Ask your friend to reload the page and land on the planet, then try again.':'Check it with your friend.'))}
- async function quick(game,{info=null,signal,name}={}){const l=lobby(game);await l.start();await wait(900,signal);const tried=new Set,pick=below=>l.list.find(m=>!tried.has(m.code)&&(!m.quick||!below||m.code<below));
+ async function quick(game,{info=null,signal,name,fits=()=>true}={}){const l=lobby(game);await l.start();await wait(900,signal);const tried=new Set,pick=below=>l.list.find(m=>!tried.has(m.code)&&fits(m)&&(!m.quick||!below||m.code<below));
   for(;;){let m;while((m=pick())){tried.add(m.code);try{const s=await join(game,m.code,{max:m.max,name});if(signal?.aborted){s.leave();throw signal.reason}return s}catch(e){if(signal?.aborted)throw e}}
    const s=await host(game,{max:2,info,quick:true,name});try{while(true){await wait(200,signal);if(s.players().length>1){s.close();return s}
     // somebody opened a match, or two people both started waiting: then the later code gives way to the earlier one
