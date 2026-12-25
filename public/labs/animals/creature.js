@@ -15,11 +15,14 @@ uniform float uG,uH;
 #define pG uG
 #define pH uH
 #endif
-uniform float uIn,uT,uSwim,uTail,uFlap,uBr;varying vec3 vP;varying vec3 vON;varying float vF;
+uniform float uIn,uT,uSwim,uTail,uFlap,uBr;uniform vec4 uPo;uniform vec2 uPq;varying vec3 vP;varying vec3 vON;varying float vF;
 vec3 animate(vec3 p){vec3 q=p;float h=max(aA.y-p.y,0.);float s=sin(pT+aA.x)*aA.z*pG;p.x+=s*h*.42;p.y+=max(0.,cos(pT+aA.x))*aA.z*pG*h*.16;
  p.z+=sin(pT*.8+p.x*3.6)*aA.w*(uTail+uSwim*.8);p.y+=sin(pT*.9)*aB.x*aB.x*uFlap;p.y+=sin(uBr)*.005*(1.-aA.z);
  p.y+=abs(sin(pT))*.018*pG*(1.-uSwim);
  float w=smoothstep(uNk.x,uNk.y,q.x)*smoothstep(uNk.z-.16,uNk.z+.04,q.y)*(1.-aA.z);float an=pH*w;vec2 d=p.xy-vec2(uNk.x,uNk.z+.08);p.xy+=vec2(cos(an)*d.x+sin(an)*d.y,-sin(an)*d.x+cos(an)*d.y)-d;
+ // a fighter's pose (see poser in battle.js): uPo = bend, reach, rear, paw. uPq = whip, twist. All zero everywhere else.
+ float up=smoothstep(0.,max(.05,uNk.z*.8),q.y),fr=smoothstep(-.6,.6,q.x);float ft=aA.z*h*smoothstep(-.02,.2,q.x);p.x+=uPo.y*(w*.34+fr*.3)+uPo.w*ft*.62;p.y+=uPo.z*fr*fr+abs(uPo.w)*ft*.3;
+ p.z+=uPo.x*q.x*q.x*mix(.3,1.,up)+aA.w*uPq.x*4.;float tw=uPq.y*up;p.xz=vec2(cos(tw)*p.x-sin(tw)*p.z,sin(tw)*p.x+cos(tw)*p.z);
  return p;}
 `;
 const GLSL_NOISE=`float h1(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -88,7 +91,7 @@ class Buf{constructor(){this.P=[];this.N=[];this.C=[];this.A=[];this.B=[];this.I
 // Builds a creature. q: 0 = world detail, 1 = lab detail.
 function creature(a,o={}){
  const A0=a;a=bodyOf(a);const q=o.q??1,bd=a.b,an=anatomy(a,o.sea),has=x=>x=='hollow'?a.bone=='hollow':a.extras.includes(x),g=new THREE.Group(),sc=scaleFor(a.size,o.len),R=rnd((o.seed||7)+a.size*31+a.color);
- const U={uT:{value:0},uG:{value:0},uSwim:{value:0},uTail:{value:.02},uFlap:{value:0},uBr:{value:0},uIn:{value:0},uH:{value:0},uNk:{value:new THREE.Vector3()}};if(o.inst)U.inst=o.inst;const mk=(ge,ma)=>{if(!o.inst)return new THREE.Mesh(ge,ma);if(!ge.attributes.aI)ge.setAttribute('aI',aI);const e=new THREE.InstancedMesh(ge,ma,o.inst);e.frustumCulled=false;e.instanceMatrix=aM;return e},aI=o.inst?new THREE.InstancedBufferAttribute(new Float32Array(o.inst*4),4):null,aM=o.inst?new THREE.InstancedBufferAttribute(new Float32Array(o.inst*16),16):null;
+ const U={uT:{value:0},uG:{value:0},uSwim:{value:0},uTail:{value:.02},uFlap:{value:0},uBr:{value:0},uIn:{value:0},uH:{value:0},uNk:{value:new THREE.Vector3()},uPo:{value:new THREE.Vector4(0,0,0,0)},uPq:{value:new THREE.Vector2()}};if(o.inst)U.inst=o.inst;const mk=(ge,ma)=>{if(!o.inst)return new THREE.Mesh(ge,ma);if(!ge.attributes.aI)ge.setAttribute('aI',aI);const e=new THREE.InstancedMesh(ge,ma,o.inst);e.frustumCulled=false;e.instanceMatrix=aM;return e},aI=o.inst?new THREE.InstancedBufferAttribute(new Float32Array(o.inst*4),4):null,aM=o.inst?new THREE.InstancedBufferAttribute(new Float32Array(o.inst*16),16):null;
  const tint=v=>v==null?null:rgb(typeof v=='string'?v:COLORS[v]),hsl=(c,h,sa,l)=>{const k=new THREE.Color(c[0],c[1],c[2]).convertLinearToSRGB(),q={};k.getHSL(q);k.setHSL((q.h+h+1)%1,clamp(q.s*sa),clamp(q.l*l));k.convertSRGBToLinear();return[k.r,k.g,k.b]};
  const base=tint(a.pal?.main)||rgb(COLORS[a.color]||COLORS[0]),C={main:base,hair:tint(a.pal?.hair)||hsl(base,-.05,1.05,.48),neck:tint(a.pal?.neck)||hsl(base,.02,1.05,1.12),face:tint(a.pal?.face)||mx(hsl(base,.035,1,1.25),rgb('#fff0d2'),.25),belly:tint(a.pal?.belly)||mx(base,rgb('#fff3dc'),.68),legs:tint(a.pal?.legs)||hsl(base,-.03,1,.7)},patC=rgb(a.pc||'#2b1a1c');
  // coat pattern: 0 = plain colour, 1 = pattern colour
@@ -180,6 +183,6 @@ function creature(a,o={}){
   for(const e of parts.eye)e.visible=!B;for(const e of parts.hard)e.visible=true;skin.castShadow=v=='skin'||X};c.meshes=()=>soft.children;
  // new tissue swells into place
  c.grow=()=>{c.gt=0};c.gt=1;
- c.tick=(dt,speed=0)=>{c.phase+=dt*(1.2+speed*3.2/Math.sqrt(sc));const u=U;u.uT.value=c.phase*(an.float?1.5:1.9);u.uBr.value=(u.uBr.value+dt*(a.blood=='warm'?2.6/sc:1.2))%6.2832;u.uG.value+=((an.float?0:Math.min(1,speed*1.3))-u.uG.value)*Math.min(1,dt*5);u.uSwim.value=swim*(speed>0||an.float?1:.25);u.uFlap.value+=((speed>0&&an.plan=='biped'&&a.limbs=='wings'?.35:.045)-u.uFlap.value)*Math.min(1,dt*3);u.uH.value+=((c.headTo||0)-u.uH.value)*Math.min(1,dt*2.5);u.uTail.value=.12+speed*.2;if(c.gt<1){c.gt=Math.min(1,c.gt+dt*1.1);const e=1-(1-c.gt)**3;U.uIn.value=(1-e)*.07}};
+ c.tick=(dt,speed=0,dir=1)=>{c.phase+=dt*(1.2+speed*3.2/Math.sqrt(sc))*dir;const u=U;u.uT.value=c.phase*(an.float?1.5:1.9);u.uBr.value=(u.uBr.value+dt*(a.blood=='warm'?2.6/sc:1.2))%6.2832;u.uG.value+=((an.float?0:Math.min(1,speed*1.3))-u.uG.value)*Math.min(1,dt*5);u.uSwim.value=swim*(speed>0||an.float?1:.25);u.uFlap.value+=((speed>0&&an.plan=='biped'&&a.limbs=='wings'?.35:.045)-u.uFlap.value)*Math.min(1,dt*3);u.uH.value+=((c.headTo||0)-u.uH.value)*Math.min(1,dt*2.5);u.uTail.value=.12+speed*.2;if(c.gt<1){c.gt=Math.min(1,c.gt+dt*1.1);const e=1-(1-c.gt)**3;U.uIn.value=(1-e)*.07}};
  c.dispose=()=>g.traverse(e=>{e.geometry?.dispose();e.material?.dispose?.()});
  return c}
