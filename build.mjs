@@ -1,5 +1,7 @@
 // Makes public/, the game as server.mjs hands it out. Usage: node build.mjs [game folder]
 // carried/ holds copies of what was saved in the Claude version (one JSON document per line).
+// No longer used: public/ is the real source now, and this would empty it first.
+if(!process.argv.includes('--old-setup')){console.error('Not run. Edit the files in public/ directly. See CLAUDE.md.');process.exit(1)}
 import fs from'fs';const game=process.argv[2]||'../unnatural-selection-multiplayer/game',out='public',lines=f=>fs.readFileSync('carried/'+f,'utf8').split('\n').filter(Boolean).map(l=>JSON.parse(l));
 if(fs.existsSync(out))for(const f of fs.readdirSync(out))fs.rmSync(out+'/'+f,{recursive:true,force:true});fs.cpSync(game,out,{recursive:true});fs.copyFileSync('rooms.js',out+'/shared/rooms.js');for(const f of['shared/p2p.js','README.md'])fs.rmSync(out+'/'+f,{force:true});
 const saves=Object.fromEntries(lines('claude-saves.txt').map(d=>[d.id,d.data])),all=lines('claude-creatures.txt').map(d=>({id:d.id,...d.data})),[acct]=lines('claude-players.txt'),shelf=lines('claude-shelf-animals.txt')[0]?.data||{};

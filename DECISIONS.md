@@ -1,0 +1,17 @@
+# Decisions (newest first)
+
+Choices other people's code depends on. Add yours at the top as: date, name: what was decided and where it is in the code.
+
+- 2026-12-25: `public/` is the real source of the game. Edit it directly. `build.mjs` is no longer used.
+- 2026-12-25: The trailer file is sent by `worker.js`, not straight from Cloudflare, because phones need to ask for parts of a video.
+- 2026-12-25: Each place in space keeps its own picture quality (`Qs` in `public/labs/space/game.js`), so one heavy place doesn't make the others blurry.
+- 2026-12-25: Mini games share only a round number and a score. Everybody plays the same round on their own screen. The football is moved by whoever touched it last (`public/hub/games.js`).
+- 2026-12-24: What a player shares with the room must be listed in two places in `public/shared/net.js`: in `clean`, which limits what is accepted from others, and in `send`. A field missing from either one never arrives.
+- 2026-12-24: Never trust what arrives from another player. Limit numbers, shorten text, and use `esc` before showing it on a page.
+- 2026-12-24: People can watch matches (`public/shared/match.js`). A change to a match must also work for the people watching.
+- 2026-12-24: Unnatural Selection opens straight in the lab. There is no walk-in museum hall, only the skeleton building outside.
+- 2026-12-24: The game runs on Cloudflare's free plan. `worker.js` and `server.mjs` do the same job, so a change to rooms must go in both.
+- 2026-12-24: Rooms are private and joined by a link. There is no public lobby, no Google sign-in and no Firebase.
+- 2026-12-24: Progress is saved in each player's own browser. The server stores nothing. Old saves must keep working after every change.
+- 2026-12-24: `public/shared/carried.js` holds animals and progress brought from the first version. Don't change its "at" times, or old saves could replace newer ones.
+- From the start: Character names and wording are plain English.
