@@ -2,6 +2,7 @@
 
 Choices other people's code depends on. Add yours at the top as: date, name: what was decided and where it is in the code.
 
+- 2026-12-25, vidhaan-jain: Zero gravity (`public/hub/zero.js`) is for everybody in the room. A player shares only `z`, the moment they pressed the button, and each screen counts its own ten seconds. Somebody in a mini game stays on the ground. Anything on the planet that falls should check `zero.active`.
 - 2026-12-25, vidhaan-jain: The space game's building is a snow globe (`public/hub/globe.js`). A place chosen there opens the game with `?at=<place id>`. A new place in the space game needs a line in `GLOBE` and a scene in that file.
 - 2026-12-25, vidhaan-jain: The planet follows the Crossroads design. Places are laid out by `at` in `public/labs/labs.js`, and the Map (`public/hub/map.js`), the roads and the zone colours follow from there and from `ZONES`. In the design left is +x and up is +z, 5 of its pixels to a metre.
 - 2026-12-25, vidhaan-jain: Nothing on the planet pushes one game over another: three equal roads and lights, a random order in the welcome card, and a random road to face when you land. Players find their own favourite.
