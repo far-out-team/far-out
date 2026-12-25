@@ -100,7 +100,7 @@ function makeAlien(look={}){
  let ph=look.t??Math.random()*9,t0=look.t??Math.random()*5,em='',et=0,sp=0,pose='',pk=0,sw=0;
  return{g,h,A,look:L,get emote(){return em},height:1.95+(L.hat==4?.1:tall)+(L.back==5?.45:0),
   play(e,d=2.6){em=e;et=d},
-  // How the body is held on a ride: 'slide', 'swing' (k is the swing's angle), 'swim', 'lift', 'play' (at an instrument), 'float' (no gravity) or ''.
+  // How the body is held on a ride: 'slide', 'swing' (k is the swing's angle), 'swim', 'lift', 'play' (at an instrument), 'float' (no gravity), 'draw' (k is how busy the arm is) or ''.
   pose(p='',k=0){pose=p;pk=k},get posed(){return pose},
   tick(dt,speed=0,air=false,gaze=null){t0+=dt;sp+=(speed-sp)*Math.min(1,dt*10);ph+=dt*(3+sp*2.1);if(et>0&&(et-=dt)<=0)em='';if(sp>.6&&em&&em!='wave')em='';if(pose)air=false;
    const k=Math.min(1,sp/3),w=Math.sin(ph),w2=Math.sin(ph*2);b.position.set(0,Math.abs(w)*.055*k+Math.sin(t0*1.8)*.008,0);b.rotation.set(k*.12,0,w*.035*k);h.rotation.set(0,Math.sin(t0*.6)*.18*(1-k),0);
@@ -119,6 +119,7 @@ function makeAlien(look={}){
    if(pose=='swing'){b.position.set(0,-.17,0);b.rotation.set(-pk*.3,0,0);F[0].rotation.set(-1.25-pk*.5,0,0);F[1].rotation.set(-1.25-pk*.5,0,0);A[0].rotation.set(.1,0,-1.75);A[1].rotation.set(.1,0,1.75);h.rotation.set(pk*.3,0,0)}
    if(pose=='lift'){b.position.y=Math.sin(t0*3)*.05;b.rotation.set(0,t0*2.4,0);A[0].rotation.z=-1.2;A[1].rotation.z=1.2}
    if(pose=='play'){const q=Math.max(0,1-pk*5);A[0].rotation.set(-1.15-q*.35+Math.sin(t0*2)*.06,0,.15);A[1].rotation.set(-1.15+q*.35-Math.sin(t0*2.2)*.06,0,-.15);b.rotation.z=Math.sin(t0*3)*.05;h.rotation.z=Math.sin(t0*3)*.07}
+   if(pose=='draw'){A[1].rotation.set(-2.05+Math.sin(t0*9)*.32*pk+Math.sin(t0*1.7)*.05,0,-.3+Math.cos(t0*7)*.3*pk);A[0].rotation.set(-.55,0,.1);b.rotation.z=Math.sin(t0*4.5)*.05*pk;h.rotation.set(-.12,.15,Math.sin(t0*2)*.05)}
    if(pose=='float'){b.position.y=Math.sin(t0*1.3)*.08;b.rotation.set(.35+Math.sin(t0*.8)*.35,Math.sin(t0*.5)*.3,Math.sin(t0*.65)*.4);A[0].rotation.set(Math.sin(t0*1.1)*.5,0,-1.5+Math.sin(t0*1.4)*.35);A[1].rotation.set(-Math.sin(t0*1.2)*.5,0,1.5+Math.sin(t0*1.6)*.35);F[0].rotation.set(.35+Math.sin(t0*1.5)*.35,0,0);F[1].rotation.set(-.25+Math.sin(t0*1.25)*.35,0,0);h.rotation.x=-.15}
    const going=pose=='swim'&&sp>.7?1:0;sw+=((going)-sw)*Math.min(1,dt*6);if(pose=='swim'){const s=Math.sin(t0*8),m=1-sw;b.position.set(0,sw*.88+Math.sin(t0*2.2)*.05,-sw*.75);b.rotation.set(sw*1.32,0,Math.sin(t0*4)*.12*sw);F[0].rotation.x=s*(.35+.25*sw);F[1].rotation.x=-s*(.35+.25*sw);const c=t0*4;A[0].rotation.set(-sw*(1.6+Math.sin(c)*1.5),0,-m*(1.1+Math.sin(t0*5)*.35));A[1].rotation.set(-sw*(1.6-Math.sin(c)*1.5),0,m*(1.1+Math.sin(t0*5)*.35));h.rotation.x=-sw*.95}else if(sw>.01)sw=0;
    for(const f of live)f(t0,sp,air);

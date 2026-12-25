@@ -18,13 +18,14 @@
  // ---- one connection carries every room inside the room: the lobby and each match
  let code='',net=null,say=null,card=null,problem='',ws=null,tries=0,opened=false,closing=false;const far=new Map,here=new Set,lines=new Set;
  const roomsOf=id=>{let r=far.get(id);if(!r)far.set(id,r={at:Date.now(),rooms:new Map});return r},changed=n=>{for(const r of here)if(!n||r.name===n)r.tell()};
- function sub(name,gap){const peer=make(14),hs=new Set;let my={},gone=false,timer=0,last=0,due=0,sent='';
-  const send=to=>{if(gone||!say)return;const now=JSON.stringify(my);if(!to){if(now===sent)return;sent=now}say({r:name,p:peer,d:my},to)},flush=()=>{timer=0;last=performance.now();send()},soon=()=>{if(!timer&&!gone)timer=setTimeout(flush,Math.max(0,gap-(performance.now()-last)))};
+ function sub(name,gap){const peer=make(14),hs=new Set;let my={},gone=false,timer=0,big=0,last=0,due=0,sent='';
+  // Something big, such as a full drawing, goes out once for everybody who just arrived. A copy for each of them could be more than the server allows.
+  const send=to=>{if(gone||!say)return;const now=JSON.stringify(my);if(to&&now.length>20000){big=big||setTimeout(()=>{big=0;sent='';send()},1200);return}if(!to){if(now===sent)return;sent=now}say({r:name,p:peer,d:my},to)},flush=()=>{timer=0;last=performance.now();send()},soon=()=>{if(!timer&&!gone)timer=setTimeout(flush,Math.max(0,gap-(performance.now()-last)))};
   const list=()=>{const L=[{peer,by:mine,isMe:true,sameTab:true,kind:'viewer',guest:false,presence:my}];for(const r of far.values())for(const[p,s]of r.rooms)if(s.r===name)L.push({peer:p,by:null,isMe:false,sameTab:false,kind:'viewer',guest:false,presence:s.d});return L};
   const tell=()=>{if(due||gone)return;due=setTimeout(()=>{due=0;if(gone)return;const peers=list();for(const h of[...hs])call(h,{peers,joined:[],left:[],updated:[]})},0)};
   const R={name,again(){sent='';send()},peers:list,connected:()=>!!net,tell,send,async presence(p){if(gone)return;const n={...my};for(const k in p)p[k]===null?delete n[k]:n[k]=p[k];my=plain(n);soon();tell()},
    onPeers(h){hs.add(h);tell();return()=>hs.delete(h)},onConnection(f){lines.add(f);setTimeout(()=>call(f,!!net),0);return()=>lines.delete(f)},
-   async leave(){if(gone)return;say?.({r:name,p:peer,d:null});gone=true;clearTimeout(timer);here.delete(R)}};
+   async leave(){if(gone)return;say?.({r:name,p:peer,d:null});gone=true;clearTimeout(timer);clearTimeout(big);here.delete(R)}};
   here.add(R);return R}
  const secret=make(20),line=on=>{net=on;problem=on?'':'connecting';for(const f of[...lines])call(f,on);changed()};
  function connect(){const w=ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host+'/room',['far-out','r-'+code]);const slow=setTimeout(()=>w.close(),75000);

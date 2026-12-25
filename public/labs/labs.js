@@ -6,7 +6,7 @@
    r is how far its grounds reach (11 if left out) and k makes the building bigger.
    road: 1 is a road from the landing spot, 2 a dashed one. short is what a game's sign says from far away.
    Shapes: 'museum' (hub/museum.js), 'globe' (hub/globe.js), 'pot', 'site' (a building site) and 'plot' (a fenced piece of ground), for places still to come.
-   Places without a page are part of the planet itself: 'wardrobe' (hub/closet.js), 'park' (hub/park.js) 'music' (hub/music.js) and 'field' (hub/games.js).
+   Places without a page are part of the planet itself: 'wardrobe' (hub/closet.js), 'park' (hub/park.js) 'music' (hub/music.js), 'art' (hub/art.js) and 'field' (hub/games.js).
    room marks one you go into like a lab. */
 const LABS=[
  {id:'animals',name:'Unnatural Selection',line:'Build an animal that survives',short:'Build an animal',page:'labs/animals/index.html',duel:'Animal fight',at:[10,-80],r:31,road:1,shape:'museum',glow:'#8dff9a'},
@@ -17,8 +17,8 @@ const LABS=[
  {id:'music',name:'Music garden',line:'Play the plants, dance with friends',at:[-80,-70],r:17,shape:'music',glow:'#c98aff'},
  {id:'field',name:'Football field',line:'Alien football, first to 5 goals',at:[-103,49],r:17,shape:'field',glow:'#8fd45f'},
  {id:'soon',name:'New building',line:'Coming soon',at:[74,19],road:2,shape:'site',glow:'#f2dc55'},
- {id:'soon1',name:'New area 1',line:'Coming soon',at:[88,-23],r:8,k:.7,shape:'plot',glow:'#f2dc55'},
- {id:'soon2',name:'New area 2',line:'Coming soon',at:[58,-21],r:8,k:.7,shape:'plot',glow:'#f2dc55'}];
+ {id:'art',name:'Drawing garden',line:'Draw on giant flowers with friends',at:[88,-23],r:14,shape:'art',glow:'#ffb04a'},
+ {id:'soon2',name:'New area',line:'Coming soon',at:[58,-21],r:8,k:.7,shape:'plot',glow:'#f2dc55'}];
 // The five coloured zones, as directions from the landing spot in degrees (0 is +x, 90 is +z). dots draws a dotted line where the zone starts.
 const ZONES=[{name:'Universe in a tank',hue:'#7cc4ff',from:40.4,to:131.6,dots:1},{name:'Fun areas',hue:'#ff8fc8',from:131.6,to:189.1,dots:1},{name:'Recipe for Disaster',hue:'#ff8a45',from:189.1,to:226.4},{name:'Unnatural Selection',hue:'#7fe3a0',from:226.4,to:321.3,dots:1},{name:'Under construction',hue:'#f2dc55',from:321.3,to:400.4,dots:1}];
 // The ground right around a game always has the colour of that game.
