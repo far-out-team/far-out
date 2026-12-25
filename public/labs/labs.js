@@ -6,8 +6,8 @@
    r is how far its grounds reach (11 if left out) and k makes the building bigger.
    road: 1 is a road from the landing spot, 2 a dashed one. short is what a game's sign says from far away.
    Shapes: 'museum' (hub/museum.js), 'globe' (hub/globe.js), 'pot', 'site' (a building site) and 'plot' (a fenced piece of ground), for places still to come.
-   Places without a page are part of the planet itself: 'wardrobe' (hub/closet.js), 'park' (hub/park.js) 'music' (hub/music.js), 'art' (hub/art.js) and 'field' (hub/games.js).
-   room marks one you go into like a lab. */
+   Places without a page are part of the planet itself: 'wardrobe' (hub/closet.js), 'park' (hub/park.js) 'music' (hub/music.js), 'art' (hub/art.js) 'field' (hub/games.js) and 'stars' (hub/starstruck.js).
+   room marks one you go into like a lab. sky marks the gate to the island in space. */
 const LABS=[
  {id:'animals',name:'Unnatural Selection',line:'Build an animal that survives',short:'Build an animal',page:'labs/animals/index.html',duel:'Animal fight',at:[10,-80],r:31,road:1,shape:'museum',glow:'#8dff9a'},
  {id:'space',name:'Universe in a tank',line:'Change the rules of space and watch',short:'Play with space',page:'labs/space/index.html',duel:'Copy that world',at:[0,76],r:16,k:1.45,road:1,shape:'globe',glow:'#8fb8ff'},
@@ -16,7 +16,7 @@ const LABS=[
  {id:'park',name:'Playground',line:'Super slides, swings and a pool',at:[47,57],r:27,shape:'park',glow:'#2fc4d8'},
  {id:'music',name:'Music garden',line:'Play the plants, dance with friends',at:[-80,-70],r:17,shape:'music',glow:'#c98aff'},
  {id:'field',name:'Football field',line:'Alien football, first to 5 goals',at:[-103,49],r:17,shape:'field',glow:'#8fd45f'},
- {id:'soon',name:'New building',line:'Coming soon',at:[74,19],road:2,shape:'site',glow:'#f2dc55'},
+ {id:'starstruck',name:'Starstruck',line:'Lie down on an island in space and watch the stars',sky:true,at:[74,19],road:2,shape:'stars',glow:'#8f9cff'},
  {id:'art',name:'Drawing garden',line:'Draw on giant flowers with friends',at:[88,-23],r:14,shape:'art',glow:'#ffb04a'},
  {id:'soon2',name:'New area',line:'Coming soon',at:[58,-21],r:8,k:.7,shape:'plot',glow:'#f2dc55'}];
 // The five coloured zones, as directions from the landing spot in degrees (0 is +x, 90 is +z). dots draws a dotted line where the zone starts.

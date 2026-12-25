@@ -1,0 +1,54 @@
+// Changing a loop after it was recorded: a grid with the notes from top to bottom and the time from left to right. music.js opens it with makeLoopEdit.
+// The loop plays on while you change it. A loop is described in music.js, above jam.
+const makeLoopEdit=H=>{
+ const box=document.createElement('div');box.id='loopedit';box.className='paper cut hud';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-label','Edit a loop');document.body.append(box);
+ const NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],S=H.step;
+ let l=null,no=0,page=0,oct=0,wide=2,cells=[],undo=[],cur=null,drag=null,lit=-1,ends=null;
+ const I=()=>BAND[l.i],rows=()=>I().tune?12:I().notes.length,bars=()=>l.len/4,cols=()=>Math.min(wide,bars()-page)*4*S;
+ // the height of a note in half steps, and back to a note code. null: the instrument cannot play it
+ const pitch=c=>{const[n,o]=noteOf(c);return I().notes[n]+(I().tune?12*o:0)},codeOf=p=>{if(!I().tune)return p>=0&&p<I().notes.length?p:null;for(const o of[0,1,2,-1,-2]){const n=I().notes.indexOf(p-12*o);if(n>=0)return noteCode(n,o)}return null};
+ const drum=c=>noteOf(c)[0],high=c=>I().tune?pitch(c):drum(c);
+ // the row a height is in, counted from the top. Drums keep their order from left to right
+ const base=()=>I().tune?oct*12:0,rowOf=c=>rows()-1-(high(c)-base()),atRow=r=>base()+rows()-1-r,name=p=>I().tune?NAMES[(p%12+12)%12]:I().labels[p];
+ const col=q=>Math.round(q[0]*S)-page*4*S,size=q=>I().hold?Math.max(1,Math.round((q[2]??.25)*S)):1,seen=()=>l.ev.filter(q=>q[0]<l.len);
+ const find=(r,c)=>l.ev.findLast(q=>q[0]<l.len&&rowOf(q[1])==r&&c>=col(q)&&c<col(q)+size(q));
+ const keep=()=>{undo.push(JSON.stringify([l.len,l.raw,l.ev]));if(undo.length>60)undo.shift()},done=()=>{H.tidy(l);H.change();paint()};
+ const back=()=>{const u=undo.pop();if(!u)return;[l.len,l.raw,l.ev]=JSON.parse(u);for(const q of l.ev)if(q[2]===null)q[2]=undefined;draw()};
+ const add=(r,c)=>{if(l.ev.length>=600)return null;const k=codeOf(atRow(r));if(k==null)return null;const b=(c+page*4*S)/S,q=[b,k+(sus()?200:0),I().hold?1/S:undefined,b];l.ev.push(q);H.hear(l.i,q[1]);return q};
+ const sus=()=>l.ev.length>0&&l.ev.every(q=>q[1]>199);
+ // move a note to another place. It stays inside the loop
+ const put=(q,b,p)=>{const k=codeOf(p);if(k==null||b<0||b>=l.len)return false;const c=k+(q[1]>199?200:0);if(q[0]==b&&q[1]%200==k%200)return false;if(q[1]%200!=k%200)H.hear(l.i,c);q[0]=q[3]=b;q[1]=c;return true};
+ const stretch=(q,n)=>{n=Math.max(1,Math.min(l.len*S,n));if(size(q)==n)return false;q[2]=n/S;return true};
+ const draw=()=>{const f=box.contains(document.activeElement)?document.activeElement.dataset:null,fk=f&&(f.e?'[data-e="'+f.e+'"]':'');page=Math.max(0,Math.min(page,Math.ceil(bars()/wide)*wide-wide));const n=cols(),R=rows(),T=I().tune;
+  box.innerHTML=`<div class="le"><b>Loop ${no}: ${I().name}</b><button type="button" data-e="undo"${undo.length?'':' disabled'}>Undo</button><button type="button" data-e="clear"${l.ev.length?'':' disabled'}>Clear</button><button type="button" data-e="close">Done</button></div>
+<div class="le"><span class="lg" role="group" aria-label="Length of the loop"><button type="button" data-e="short" aria-label="One bar less"${bars()<2?' disabled':''}>−</button><i>${bars()} ${bars()==1?'bar':'bars'}</i><button type="button" data-e="long" aria-label="One bar more"${bars()>15?' disabled':''}>+</button></span>${T?`<span class="lg" role="group" aria-label="Octave shown"><button type="button" data-e="down" aria-label="Show the octave below"${oct<-1?' disabled':''}>−</button><i>Octave ${4+oct}</i><button type="button" data-e="up" aria-label="Show the octave above"${oct>2?' disabled':''}>+</button></span>`:''}<button type="button" data-e="snap" aria-pressed="${!l.raw}" title="Every note exactly on the beat, or as it was played">On the beat</button><button type="button" data-e="sus" aria-pressed="${sus()}" title="Every note lasts 0.3 seconds longer">Sustain</button>${bars()>wide?`<span class="lg lp" role="group" aria-label="Bars shown"><button type="button" data-e="prev" aria-label="Earlier bars"${page?'':' disabled'}>◀</button><i>${wide>1&&page+1<bars()?`Bars ${page+1}–${Math.min(bars(),page+wide)}`:'Bar '+(page+1)}</i><button type="button" data-e="next" aria-label="Later bars"${page+wide<bars()?'':' disabled'}>▶</button></span>`:''}</div>
+<div class="lgrid" style="--n:${n};--r:${R}"><div class="ln">${Array.from({length:R},(_,r)=>`<i>${name(atRow(r))}</i>`).join('')}</div><div class="lc" role="group" aria-label="Notes. Arrow keys move, Enter adds or removes a note">${Array.from({length:R*n},(_,k)=>{const r=k/n|0,c=k%n;return`<button type="button" tabindex="-1" data-c="${k}" class="${T&&BLACK(atRow(r))?'bk':''}${c%(4*S)==0?' b1':c%S==0?' b4':''}"></button>`}).join('')}</div></div>
+<div class="le lh"><p>${I().hold?'Tap to add or remove a note. Drag it to move it, pull its right end to make it longer.':'Tap to add or remove a note. Drag it to move it.'}</p>${T?'<span class="lo" role="status"></span>':''}</div>`;
+  cells=[...box.querySelectorAll('.lc button')];lit=-1;if(!cur||cur[0]>=R||cur[1]>=n)cur=[Math.min(R-1,cur?.[0]??R-1),0];paint();if(f)(fk&&box.querySelector(fk+':not(:disabled)')||(f.c!=null?cells[cur[0]*n+cur[1]]:null)||box.querySelector('[data-e=close]')).focus({preventScroll:true})};
+ const paint=()=>{const n=cols(),R=rows(),on=new Map;let up=0,down=0;for(const q of seen()){const r=rowOf(q[1]);if(r<0){up++;continue}if(r>=R){down++;continue}const a=col(q),z=a+size(q);for(let c=Math.max(0,a);c<Math.min(n,z);c++){const k=r*n+c,w=(c==a?'on':'on more')+(c==z-1&&I().hold?' end':'');if(c==a||!on.has(k))on.set(k,w)}}
+  cells.forEach((b,k)=>{const w=on.get(k)||'',r=k/n|0,c=k%n;if(b._w!==w){b._w=w;b.classList.remove('on','more','end');if(w)b.classList.add(...w.split(' '));b.setAttribute('aria-pressed',!!w)}if(!b._n){b._n=1;b.setAttribute('aria-label',`${name(atRow(r))}, bar ${page+1+Math.floor(c/4/S)}, beat ${(c%(4*S))/S+1}`);if(!w)b.setAttribute('aria-pressed',false)}b.tabIndex=cur[0]==r&&cur[1]==c?0:-1});
+  const u=box.querySelector('[data-e=undo]'),x=box.querySelector('[data-e=clear]'),s=box.querySelector('[data-e=sus]');u.disabled=!undo.length;x.disabled=!l.ev.length;s.setAttribute('aria-pressed',sus());const o=box.querySelector('.lo');if(o){const t=[up&&up+' higher ▲',down&&down+' lower ▼'].filter(Boolean).join(', ');if(o.textContent!=t)o.textContent=t}};
+ const place=e=>{const g=box.querySelector('.lc').getBoundingClientRect(),n=cols(),R=rows(),x=(e.clientX-g.left)/g.width*n;return{r:Math.max(0,Math.min(R-1,Math.floor((e.clientY-g.top)/g.height*R))),c:Math.max(0,Math.min(n-1,Math.floor(x))),x,w:g.width/n}};
+ box.addEventListener('pointerdown',e=>{if(!e.target.closest('.lc')||drag||e.button)return;e.preventDefault();const p=place(e),n=cols(),q=find(p.r,p.c);cur=[p.r,p.c];cells[p.r*n+p.c]?.focus({preventScroll:true});keep();if(q){const end=col(q)+size(q),pull=I().hold&&(end-p.x)*p.w<Math.min(12,p.w*.45);drag={id:e.pointerId,q,pull,c0:p.c-col(q),new:false,moved:false,x:e.clientX,y:e.clientY}}else{const q=add(p.r,p.c);if(!q){undo.pop();return}drag={id:e.pointerId,q,pull:I().hold,free:!I().hold,c0:0,new:true,moved:false,x:e.clientX,y:e.clientY};H.change();paint()}});
+ addEventListener('pointermove',e=>{if(!drag||e.pointerId!=drag.id||!l)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.moved=true;const p=place(e),q=drag.q;if(drag.pull?stretch(q,p.c-col(q)+1):put(q,Math.max(0,p.c-drag.c0+page*4*S)/S,atRow(p.r))){cur=[p.r,p.c];H.change();paint()}});
+ for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{if(!drag||e.pointerId!=drag.id)return;const d=drag;drag=null;if(!l)return;if(!d.new&&!d.moved){if(k=='pointerup')l.ev=l.ev.filter(q=>q!==d.q);else undo.pop()}done()});
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b||!l)return;const k=b.dataset.e;if(k=='close'){close();return}if(k=='undo'){back();H.change();return}
+  if(k=='up'||k=='down')oct+=k=='up'?1:-1;if(k=='prev')page-=wide;if(k=='next')page+=wide;
+  if(['clear','short','long','snap','sus'].includes(k))keep();if(k=='clear')l.ev=[];if(k=='short')l.len-=4;if(k=='long')l.len+=4;if(k=='snap')l.raw=!l.raw;if(k=='sus'){const on=!sus();for(const q of l.ev)q[1]=q[1]%200+(on?200:0)}
+  H.change();draw()});
+ // with the keyboard: arrows go around, Enter or Space adds and removes, Shift + arrows move a note, + and - change how long it is held
+ box.addEventListener('keydown',e=>{const k=e.key;if(k=='Escape'){e.preventDefault();e.stopPropagation();close();return}if((e.ctrlKey||e.metaKey)&&k.toLowerCase()=='z'){e.preventDefault();e.stopPropagation();back();H.change();return}
+  if(k=='Enter'||k==' ')e.stopPropagation();if(!e.target.closest('.lc'))return;const n=cols(),R=rows(),[r,c]=cur,q=find(r,c),D={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[k];
+  if(D){e.preventDefault();e.stopPropagation();if(e.shiftKey){if(!q)return;keep();if(!put(q,q[0]+D[1]/S,high(q[1])-D[0])){undo.pop();return}H.change()}let y=r+D[0],x=c+D[1];if(I().tune&&(y<0&&oct<3||y>=R&&oct>-2)){oct+=y<0?1:-1;cur=[y<0?R-1:0,c];draw();return}if(x<0&&page||x>=n&&page+wide<bars()){page+=x<0?-wide:wide;cur=[r,x<0?wide*4*S-1:0];draw();return}cur=[Math.max(0,Math.min(R-1,y)),Math.max(0,Math.min(n-1,x))];paint();cells[cur[0]*n+cur[1]].focus({preventScroll:true});return}
+  if(k=='Enter'||k==' '){e.preventDefault();if(e.repeat)return;keep();if(q)l.ev=l.ev.filter(v=>v!==q);else if(!add(r,c))undo.pop();done();return}
+  if((k=='Delete'||k=='Backspace')&&q){e.preventDefault();e.stopPropagation();keep();l.ev=l.ev.filter(v=>v!==q);done();return}
+  if((k=='+'||k=='='||k=='-')&&q&&I().hold){e.preventDefault();e.stopPropagation();keep();if(stretch(q,size(q)+(k=='-'?-1:1)))done();else undo.pop()}});
+ const close=quiet=>{if(!l)return;H.tidy(l);l=null;drag=null;undo=[];box.hidden=true;box.replaceChildren();cells=[];document.body.classList.remove('looping');if(!quiet)H.closed()};
+ addEventListener('resize',()=>{if(l&&(innerWidth<700?1:2)!=wide){wide=3-wide;page=Math.floor(page/wide)*wide;draw()}});
+ return{get on(){return!!l},get loop(){return l},close,
+  open(loop,n){l=loop;no=n;page=0;undo=[];cur=null;drag=null;wide=innerWidth<700?1:2;oct=0;
+   // show the octave with the most notes
+   if(I().tune){const m=new Map;for(const q of seen()){const o=Math.max(-2,Math.min(3,Math.floor(pitch(q[1])/12)));m.set(o,(m.get(o)||0)+1)}for(const[o,k]of m)if(k>(m.get(oct)||0))oct=o}
+   box.hidden=false;document.body.classList.add('looping');draw();cells[cur[0]*cols()+cur[1]]?.focus({preventScroll:true})},
+  // the line that runs along with the music
+  tick(){if(!l)return;const b=H.beat()-l.s,c=!H.on()||b<0?-1:Math.floor((b%l.len)*S)-page*4*S,n=cols(),v=c>=0&&c<n?c:-1;if(v===lit)return;for(let r=0;r<rows();r++){cells[r*n+lit]?.classList.toggle('now',false);if(v>=0)cells[r*n+v]?.classList.add('now')}lit=v}}};
