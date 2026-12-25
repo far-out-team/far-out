@@ -97,10 +97,13 @@ function makeAlien(look={}){
   if(k==4){foot(trim,1,.68,1.35);add(new T.CylinderGeometry(.084,.09,.15,16),trim,f,0,-.05,0);ring(.084,.02,cream,f,0,.02,0);add(new T.BoxGeometry(.11,.02,.27),mat('#cfc8d4',.3,{metalness:.5}),f,0,-.205,.05);for(const x of[-.05,.05])for(const z of[-.05,.15]){const w=add(new T.CylinderGeometry(.036,.036,.028,14),gold,f,x,-.225,z);w.rotation.z=PI/2}}
   if(k==5){const m=mat('#ffd6e6',.85);foot(m,1.12,.8,1.42);for(const x of[-1,1]){const e=ball(.032,m,f,x*.045,-.02,.09,10);e.scale.set(1,2.6,.7);e.rotation.set(-.35,0,-x*.25);ball(.012,ink,f,x*.04,-.115,.2,6)}ball(.016,mat('#ff6f8f',.5),f,0,-.14,.213,8)}return f});
  joinParts(g);
+ const rest=[-1,1].map(s=>new T.Vector3(s*.17,-.38,.085)),rl=rest[0].length(),rv=new T.Vector3,rm=new T.Matrix4,hold=[null,null];rest.forEach(v=>v.normalize());
  let ph=look.t??Math.random()*9,t0=look.t??Math.random()*5,em='',et=0,sp=0,pose='',pk=0,sw=0;
  return{g,h,A,look:L,get emote(){return em},height:1.95+(L.hat==4?.1:tall)+(L.back==5?.45:0),
   play(e,d=2.6){em=e;et=d},
-  // How the body is held on a ride: 'slide', 'swing' (k is the swing's angle), 'swim', 'lift', 'play' (at an instrument) or ''.
+  // How the body is held on a ride: 'slide', 'swing' (k is the swing's angle), 'swim', 'lift', 'play' (at an instrument), 'lie' (k 1 on a beach chair), 'climb' or ''.
+  // The hand on side s (0 or 1) reaches for a point in the world, to hold somebody else's. null lets go.
+  reach(s,p){if(!p&&hold[s])A[s].scale.setScalar(1);hold[s]=p},
   pose(p='',k=0){pose=p;pk=k},get posed(){return pose},
   tick(dt,speed=0,air=false,gaze=null){t0+=dt;sp+=(speed-sp)*Math.min(1,dt*10);ph+=dt*(3+sp*2.1);if(et>0&&(et-=dt)<=0)em='';if(sp>.6&&em&&em!='wave')em='';if(pose)air=false;
    const k=Math.min(1,sp/3),w=Math.sin(ph),w2=Math.sin(ph*2);b.position.set(0,Math.abs(w)*.055*k+Math.sin(t0*1.8)*.008,0);b.rotation.set(k*.12,0,w*.035*k);h.rotation.set(0,Math.sin(t0*.6)*.18*(1-k),0);
@@ -119,7 +122,10 @@ function makeAlien(look={}){
    if(pose=='swing'){b.position.set(0,-.17,0);b.rotation.set(-pk*.3,0,0);F[0].rotation.set(-1.25-pk*.5,0,0);F[1].rotation.set(-1.25-pk*.5,0,0);A[0].rotation.set(.1,0,-1.75);A[1].rotation.set(.1,0,1.75);h.rotation.set(pk*.3,0,0)}
    if(pose=='lift'){b.position.y=Math.sin(t0*3)*.05;b.rotation.set(0,t0*2.4,0);A[0].rotation.z=-1.2;A[1].rotation.z=1.2}
    if(pose=='play'){const q=Math.max(0,1-pk*5);A[0].rotation.set(-1.15-q*.35+Math.sin(t0*2)*.06,0,.15);A[1].rotation.set(-1.15+q*.35-Math.sin(t0*2.2)*.06,0,-.15);b.rotation.z=Math.sin(t0*3)*.05;h.rotation.z=Math.sin(t0*3)*.07}
+   if(pose=='lie'){const s=Math.sin(t0*1.3)*.012;b.position.set(0,pk?.2:.33,pk?.5:.7);b.rotation.set(-PI/2+(pk?.42:0),0,0);F[0].rotation.set(.06,0,-.07);F[1].rotation.set(-.05,0,.07);if(pk){A[0].rotation.set(-.2,0,-2.5);A[1].rotation.set(-.2,0,2.5)}else{A[0].rotation.set(0,0,-.42+s);A[1].rotation.set(0,0,.42-s)}h.rotation.set(pk?.1:.2,Math.sin(t0*.35)*.22,0)}
+   if(pose=='climb'){const q=Math.sin(t0*8)*Math.min(1,sp/2);b.position.set(0,Math.abs(q)*.05,.02);b.rotation.set(.1,0,q*.07);A[0].rotation.set(-.5,0,-2.45-q*.35);A[1].rotation.set(-.5,0,2.45-q*.35);F[0].rotation.set(-.55-q*.5,0,-.2);F[1].rotation.set(-.55+q*.5,0,.2);h.rotation.set(-.3,0,0)}
    const going=pose=='swim'&&sp>.7?1:0;sw+=((going)-sw)*Math.min(1,dt*6);if(pose=='swim'){const s=Math.sin(t0*8),m=1-sw;b.position.set(0,sw*.88+Math.sin(t0*2.2)*.05,-sw*.75);b.rotation.set(sw*1.32,0,Math.sin(t0*4)*.12*sw);F[0].rotation.x=s*(.35+.25*sw);F[1].rotation.x=-s*(.35+.25*sw);const c=t0*4;A[0].rotation.set(-sw*(1.6+Math.sin(c)*1.5),0,-m*(1.1+Math.sin(t0*5)*.35));A[1].rotation.set(-sw*(1.6-Math.sin(c)*1.5),0,m*(1.1+Math.sin(t0*5)*.35));h.rotation.x=-sw*.95}else if(sw>.01)sw=0;
+   if(hold[0]||hold[1]){b.updateWorldMatrix(true,false);rm.copy(b.matrixWorld).invert();for(const i of[0,1])if(hold[i]){rv.copy(hold[i]).applyMatrix4(rm).sub(A[i].position);const l=rv.length()||1;A[i].quaternion.setFromUnitVectors(rest[i],rv.divideScalar(l));A[i].scale.setScalar(Math.max(.7,Math.min(1.7,l/rl)))}}
    for(const f of live)f(t0,sp,air);
    for(const e of eyes){const q=(t0+e.i*.1)%4.6,c=q<.18?Math.sin(q/.18*PI):0;e.l.rotation.x=-.62+1.9*c;if(gaze)e.e.lookAt(gaze);else e.e.rotation.set(0,Math.sin(t0*.5+e.i)*.2,0)}},
   dispose(){g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}}}

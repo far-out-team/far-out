@@ -57,13 +57,18 @@ function rules(a,id,test){
  if(!a.blood)add('heat',-20,'It can’t manage its body temperature.','Choose warm or cold blood.');
  else if(a.blood=='warm'){
   const ins={fur:sea?1:2,feathers:sea?1:2,blubber:3,spines:sea?0:1}[a.skin]||0;
-  const keep=ins+(sz-1)*.4-(has('ears')?1.5:0)-(has('sweat')&&!sea?1.5:0),want=1-1.2*b.t,gap=keep-want;
+  const keep=ins+(sz-1)*.4-(has('ears')?1.5:0)-(has('sweat')&&!sea?1.5:0),want=1-1.2*b.t,gap=keep-want,mild=Math.abs(b.t)<2;
+  // Milder places are less deadly but still pick a side: thick coats overheat, and bare warm skin loses heat, fastest of all in water
+  if(mild&&gap>(sea?5.2:3.1))add('heat',-Math.min(60,14+34*(gap-(sea?5.2:3.1))),'Its coat is too warm for this climate, so it overheats.','Try a thinner coat, a smaller body, huge ears or sweat glands.');
+  else if(mild&&gap<(sea?-.2:-.9))add('heat',sea?-24:-16,sea?'Water draws the heat out of its bare skin.':'Its bare skin loses heat every night.',sea?'Blubber holds heat in under water. A cold-blooded animal doesn’t need it.':'Try fur, feathers or a bigger body.');
+  else
   add('heat',20-(gap>0?7:12)*Math.max(0,Math.abs(gap)-1),gap>3?'It overheats: its body holds in too much heat.':gap<-2.2?'It freezes: heat leaks out faster than it can make it.':'Its insulation suits the climate.',gap>0?'Try a thinner coat, a smaller body, huge ears or sweat glands.':'Try fur, feathers, blubber or a bigger body.');
  }else{
   if(b.t==-2)add('heat',has('antifreeze')?-5:-40,'Cold blood turns sluggish, then freezes.','Warm blood is safer. Antifreeze and hibernation also help.');
   else if(b.t==-1)add('heat',5,'Its cold body matches the cold water.');
   else if(b.t>=1)add('heat',b.t==2?4:18,'It warms up for free in the sun.');
   else add('heat',6,'It can bask when it needs warmth.');
+  if(!sea&&b.t>-2&&b.t<2&&['fur','feathers','blubber'].includes(a.skin))add('heat',-34,'Its coat keeps the sun out, so its cold blood never warms up.','A coat only holds in heat the body makes itself. Choose warm blood, or bare skin, scales or a shell.');
   if(b.t==2&&has('night'))add('heat',10,'It hides from the midday sun and comes out at night.');
  }
  if(b.t<0&&has('antifreeze'))add('heat',12,'Antifreeze stops ice forming in its blood.');
@@ -235,6 +240,10 @@ const bulk=c=>c.a.size+(c.a.social=='pack'&&c.a.diet!='herbivore'?1:0)+(c.a.extr
 function eats(p,q){if(p.wild&&q.wild)return(EATS[p.name]||[]).includes(q.name);if(p.id&&p.id==q.id||p.a.diet=='herbivore'||!p.a.diet||!p.a.mouth||['grazer','trunk','sip'].includes(p.a.mouth)||p.a.mouth=='tongue'&&q.a.size>0)return false;if(p.a.mouth=='filter')return q.a.size==0&&!!BIOMES[p.home].sea;const x=q.a,e=k=>x.extras.includes(k);
  const tough=x.size-(x.size?0:.6)+(x.skin=='shell'?1.2:x.skin=='plates'?.9:x.skin=='spines'?.8:0)+(e('poison')?3:0)+(x.diet=='carnivore'&&x.size>=2?.9:0)+(e('horns')?.2:0)+(x.limbs=='wings'&&p.a.limbs!='wings'&&!BIOMES[p.home].sea&&p.a.size>2?1:0);
  return bulk(p)>=tough&&p.a.size-x.size<=3&&(p.a.diet=='carnivore'||x.size<p.a.size)}
+// How often a hunter catches this prey: its speed and attack against the prey's speed and defence. Hunting in a group helps, and camouflage helps both sides.
+function huntOdds(p,q){if(p.a.mouth=='filter')return 1;const a=power(p,assess(p.a,p.home)),b=power(q,assess(q.a,q.home)),h=(c,k)=>c.a.extras.includes(k);if(b.fly&&!a.fly&&!BIOMES[p.home].sea&&q.a.limbs=='wings')return .06;
+ return Math.max(.05,Math.min(.92,.4+(a.spd-b.spd)*.085+(a.att-b.def)*.022+(p.a.social=='pack'?.07:0)+(h(p,'camo')?.07:0)-(h(q,'camo')?.09:0)-(h(q,'smart')?.04:0)))}
+const inTen=v=>{const n=Math.max(1,Math.min(9,Math.round(v*10)));return`about ${n} in 10`};
 const residents=id=>REAL.filter(r=>r.home==id);
 function huntersOf(a,id){const q={a,home:id};return residents(id).filter(r=>eats(r,q)).map(r=>r.name)}
 // 1 eats plants, higher numbers hunt those below them

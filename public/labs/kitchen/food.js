@@ -380,6 +380,9 @@ function invent(M,act){const{P,has,fruit,veg,meat,name,seas}=M,sweet=has('sugar'
 // ---- Do it. A refused action returns {no: reason} and leaves the bowl alone.
 const verb=a=>({cut:'chop it',mash:'mash it',mix:'mix it',roll:'roll it',stack:'put it together',blend:'blend it',boil:'boil it',steam:'steam it',fry:'pan fry it',deep:'deep fry it',bake:'bake it',grill:'grill it',freeze:'freeze it',rest:'leave it overnight'})[a];
 const becomeDish=(b,d,act)=>{b.items=[{k:d.id,t:[]}];return step(b,verb(act),{dish:d,detail:d.note})};
+// left on the heat too long: the last step is undone and there is charcoal instead
+const char=k=>[{k,t:[],made:{n:'Charcoal',col:'#241a18',shape:'lump',tags:'',form:'solid',parts:[],burn:1}}];
+function burnt(b,act,was){b.items=char((was.find(i=>i.k!='water')||was[0]).k);b.log.pop();return step(b,verb(act),{burnt:1,detail:'Charcoal. Undo gives you another go.'})}
 function doAct(b,act){if(!b.items.length)return null;const no=why(b.items,act);if(no)return{no};
  const best=bestDish(b.items,act);if(best)return becomeDish(b,best,act);
  const M=mixture(b.items),main=M.main;
@@ -407,4 +410,4 @@ const STARTERS=['french-fries','chai','dough','cooked-rice','toast','fried-egg',
   if(best)give(...best);else if(!moved)give(seen[0],[...left][0])}}
 const unlocked=(k,found)=>found.includes(k)||STARTERS.includes(k)||found.includes(PARENT[k]),opens=(k,found)=>Object.keys(PARENT).filter(x=>PARENT[x]==k&&!found.includes(x));
 const RANKS=[[0,'Dishwasher'],[5,'Kitchen helper'],[15,'Line cook'],[35,'Sous chef'],[70,'Head chef'],[120,'Master chef']],rankOf=n=>RANKS.filter(r=>n>=r[0]).pop()[1],nextRank=n=>RANKS.find(r=>r[0]>n);
-if(typeof module!='undefined')module.exports={ING,ACT,DISHES,DISH,newBowl,addIng,doAct,nameOf,putBack,info,form,why,whole,opens,nextRank,copy,mixture,recipeOf,needsWet,PARENT,STARTERS,unlocked,opens,rankOf,itemName,listOf,low,cap,isFruit,slug};
+if(typeof module!='undefined')module.exports={ING,ACT,DISHES,DISH,burnt,newBowl,addIng,doAct,nameOf,putBack,info,form,why,whole,opens,nextRank,copy,mixture,recipeOf,needsWet,PARENT,STARTERS,unlocked,opens,rankOf,itemName,listOf,low,cap,isFruit,slug};

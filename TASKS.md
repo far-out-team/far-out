@@ -13,14 +13,71 @@ Ideas and basic gameplay.
 - [x] Make the animal biomes feel lived in: bigger, with animals to find. Files: world.js, life.js, game.js, creature.js and index.html in public/labs/animals/, and test/world.mjs
 
 ## Shreehansolo
-Improving the gameplay, and the physics behind it. No tasks yet.
+Improving the gameplay, and the physics behind it.
+
+Everything ticked below is on the branch `planet-starstruck`, which also contains `planet-smoother` and `playtest-planet`. Under each task is what changed and where.
+
+- [x] Fix the seven bugs from the playtest report. Files: public/hub/main.js, public/hub/world.js, public/index.html, public/labs/animals/game.js, public/labs/kitchen/kitchen.js, public/labs/kitchen/rules.js, public/labs/space/maker.js, test/bugs.mjs
+  - Planet (`hub/main.js`, `hub/world.js`, `index.html`): you start on the path, the whole width of a door lets you in, signs fade behind a big message, and names on the map no longer overlap
+  - Unnatural Selection (`game.js`): no labels stay on the globe after a release, and the Enclosure names the two chosen animals
+  - Recipe for Disaster (`kitchen.js`, `rules.js`): recipe notes match the steps shown
+  - Universe in a tank (`maker.js`): "A living world" needs a change to the starting planet
+  - Check with `node test/bugs.mjs planet` (or `animals`, `space`, `kitchen`)
+- [x] Playtest suggestions for Unnatural Selection. Files: public/labs/animals/, test/battle.mjs, test/lab.mjs
+  - Lab (`game.js`, new `omen.js`): the final test is acted out before you hear the result. New game "Save a real animal": change as little as possible to get it through
+  - Rules (`engine.js`): hunts are decided by the two animals' traits, and body heat matters in every habitat
+  - Battle (`battle.js`, `game.js`): eight new special moves, repeating one move gets weaker, 3-2-1 before a round, P pauses, one retry on Easy and Normal, and rivals come from your habitat first
+  - World (`life.js`, `game.js`): picking an animal takes the camera to it
+  - Check with `node test/lab.mjs` and `node test/battle.mjs`
+- [x] Playtest suggestions for Universe in a tank. Files: public/labs/space/, test/tank.mjs
+  - Contest has its own button (`game.js`, `friends.js`)
+  - After each contest world the right answers stand beside yours, and alone you can read them as long as you like (`friends.js`)
+  - Fifteen new discoveries. Those no button can do are gold, and "Can you do this?" only suggests gold ones (`goals.js`, noticed in the file of each place)
+  - The planet stays clear of the panels in a match (`game.js`)
+  - Check with `node test/tank.mjs`
+- [x] Playtest suggestions for Recipe for Disaster. Files: public/labs/kitchen/, test/kitchen.mjs
+  - Free cooking gets the same marks as the cook-off, with a tip on how to do better (`rules.js`, `kitchen.js`)
+  - The pan, oven and grill must be stopped in time, or the food burns (`kitchen.js`, `food.js`)
+  - Items in the mystery box have stars (`cookoff.js`)
+  - Disasters have their own album page and ranks (new `flops.js`)
+  - Check with `node test/kitchen.mjs`
+- [x] Playtest suggestions for the planet. Files: public/hub/, public/index.html, test/planet.mjs
+  - Football alone: a goalkeeper and a rival play against you (`games.js`)
+  - Bronze, silver and gold targets in Hoop dash, Star shower and Bop the blobs, and a higher camera in Bop the blobs (`games.js`)
+  - A small reward at 3, 6, 10, 14, 19 and 25 finds (new `finds.js`)
+  - Your newest animal follows you. Only you see it (new `pet.js`)
+  - Alone, chat and gestures wait behind the Chat button (`main.js`, `index.html`)
+  - Check with `node test/planet.mjs`
+- [x] Make the game smoother on slow computers, and tune the football rival. Files: public/hub/, public/index.html, public/labs/kitchen/kitchen.js, public/labs/kitchen/index.html, test/planet.mjs
+  - The planet and the kitchen look the same but are much less work to draw: things that hold still are joined into a few big pieces (new `hub/batch.js`)
+  - Planet (`world.js`): only plants the camera can see are drawn, far trees are simpler, all glows are drawn in one go, and only the three nearest lamps are on
+  - Light graphics show the whole world again, shadows included (`world.js`)
+  - On Light and Medium the picture gets a little less sharp when the game falls behind, and only if that helps (`pace` in `main.js`)
+  - Frames per second in small print at the top right: press F, or use the You menu (`main.js`, `index.html`)
+  - The football rival is faster and shoots sooner (`games.js`)
+  - Harder medals were tried and taken back, because they were too difficult. Gold is 17 s, 42 and 40 (`games.js`)
+  - Check with `node test/planet.mjs` and `node test/kitchen.mjs`
+- [x] Update 1.5: bonuses, bouncing, climbing, Starstruck, jam sessions, chat history, football difficulty. Files: public/hub/, public/index.html, public/labs/labs.js, public/shared/net.js, public/shared/alien.js, test/planet.mjs, test/places.mjs, new test/star.mjs and test/jam.mjs
+  - Bonuses: a shard gives 20 seconds of extra speed, a duck 20 seconds of higher jumps, and each one a little for good. Found ones come back small after 40 seconds. Switched off during games with medals (`finds.js`, `secrets.js`)
+  - Mushrooms and umbrellas throw you up, and Sit on a beach chair makes you lie down (`world.js`, `park.js`, `main.js`)
+  - The skeleton can be climbed: walk into a bone, Space lets go (`museum.js`, `climb` in `main.js`)
+  - Dragging with the mouse no longer stops at the edge of the screen, and landing after a jump no longer shakes the picture (`main.js`)
+  - Starstruck: a floating island in space with shooting stars all the time, places to lie down, and holding hands after the other person accepts (new `starstruck.js`)
+  - Music garden: all 12 notes, five octaves, a gourd guitar, a metronome with its own speed, and up to eight loops of 1 to 16 bars. Friends hear the loops. The guitar rings only while you hold the note, and Sustain makes every instrument's notes last 0.3 seconds longer. All loops stay exactly on the same beat, also between friends, every instrument has a volume slider, and every loop can be changed after recording (`music.js`, `loopedit.js`)
+  - T opens the chat, and what was said stays in a list above it, also after a reload (`main.js`, `lobby.js`)
+  - Football has Easy, Normal and Hard. Hard is the rival from 1.4 (`LEVEL` in `games.js`)
+  - Changed for everybody in `public/shared/`: `net.js` sends whose hand you hold more about each note, and the beat that players in the music garden share, `alien.js` can lie, climb and reach out a hand
+  - Check with `node test/star.mjs`, `node test/jam.mjs`, `node test/loops.mjs`, `node test/loops.mjs two` and `node test/planet.mjs`
 
 ## Not taken yet
 - [ ] Play the whole game on a real phone and write down what is wrong
-- [ ] Listen to all the sounds, especially the music garden
+- [ ] Try the three football levels by hand
+- [ ] Play on a really slow computer with the frames per second on (F), and write down the numbers
+- [ ] Listen to all the sounds, especially the music garden with its new guitar, metronome and loops
 - [ ] Play a full match between two different homes
 - [ ] Ask somebody who knows biology to check Unnatural Selection
 
 ## To decide together
 - Who checks and merges pull requests?
 - How often should the live game be updated?
+- Should friends see the animal that follows you? It needs a change in `public/shared/net.js`
