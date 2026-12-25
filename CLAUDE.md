@@ -60,7 +60,7 @@ Start the game first, then run one in another terminal. They open a hidden Chrom
 - `node test/room.mjs` and `node test/tough.mjs`: private rooms. Run these after any change in `public/shared/`, `server.mjs` or `worker.js`
 - `node test/games.mjs`, `node test/gamesroom.mjs`, `node test/places.mjs`, `node test/roads.mjs`, `node test/globe.mjs`, `node test/art.mjs`, `node test/artjoin.mjs`, `node test/zero.mjs`: the planet
 - `node test/battle.mjs`, `node test/edit.mjs`, `node test/share.mjs`, `node test/world.mjs`: Unnatural Selection
-- `node test/group.mjs unit`, `node test/fourperf.mjs` (speed) (or `cup`, `team`, `leave`, `watch`): tournaments and two against two, with four or five browsers
+- `node test/group.mjs unit` (or `cup`, `team`, `leave`, `watch`): tournaments and two against two, with four or five browsers. `node test/fourperf.mjs` measures how smooth they are
 - `node test/spaceperf.mjs` and `node test/wildperf.mjs`: how smoothly space and the animal World run
 - `node test/duel.mjs animals` (or `space`, `kitchen`): a match between two players
 - `node test/watch.mjs animals` (or `space`, `kitchen`): watching a match
