@@ -10,7 +10,7 @@ const SECRETS=[
  {id:'tune',name:'Shooting stars',hint:'Finish a tune in the music garden and look up.'},
  {id:'ufo',name:'Taken for a ride',hint:'A saucer visits every few minutes. Stand in its light.'},
  {id:'dance',name:'Dance partner',hint:'Dance right next to somebody who lives here.'}];
-const DUCKS=[[-13.5,-24.5],[43.5,-37.5],[-73,-31],[-45,-54],[53,57],[-29.5,62],[4,46]],ROCK={x:18,z:44,r:1.7};
+const DUCKS=[[-13.5,-24.5],[43.5,-37.5],[-73,-31],[-45,-54],[80,84],[-29.5,62],[4,46]],ROCK={x:-6,z:108,r:1.7};
 const SECRETCLEAR=(x,z)=>Math.hypot(x-ROCK.x,z-ROCK.z)>4&&DUCKS.every(d=>Math.hypot(x-d[0],z-d[1])>1.6);
 // Clothes that have to be earned: hat number, what to do, and whether it is done.
 const EARNED={3:['Crown: find all star shards',(S,P)=>S.shards.length>=P.shards.length],18:['Secret hat: find seven golden ducks',S=>(S.ducks||[]).length>=DUCKS.length],19:['Secret hat: find all ten secrets',S=>(S.eggs||[]).length>=SECRETS.length]};
