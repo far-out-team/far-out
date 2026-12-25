@@ -8,7 +8,9 @@ Each person has their own section, so two people rarely edit the same lines. Bef
 Ideas and basic gameplay. No tasks yet.
 
 ## vidhaan-jain
-Ideas and basic gameplay. No tasks yet.
+Ideas and basic gameplay.
+
+- [x] Make the animal biomes feel lived in: bigger, with animals to find. Files: world.js, life.js, game.js, creature.js and index.html in public/labs/animals/, and test/world.mjs
 
 ## Shreehansolo
 Improving the gameplay, and the physics behind it. No tasks yet.

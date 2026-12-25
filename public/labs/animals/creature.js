@@ -9,15 +9,17 @@ attribute vec4 aI;
 #define pT (uT+aI.x)
 #define pG aI.y
 #define pH aI.z
+#define pF max(uFlap,aI.w)
 #else
 uniform float uG,uH;
 #define pT uT
 #define pG uG
 #define pH uH
+#define pF uFlap
 #endif
 uniform float uIn,uT,uSwim,uTail,uFlap,uBr;uniform vec4 uPo;uniform vec2 uPq;varying vec3 vP;varying vec3 vON;varying float vF;
 vec3 animate(vec3 p){vec3 q=p;float h=max(aA.y-p.y,0.);float s=sin(pT+aA.x)*aA.z*pG;p.x+=s*h*.42;p.y+=max(0.,cos(pT+aA.x))*aA.z*pG*h*.16;
- p.z+=sin(pT*.8+p.x*3.6)*aA.w*(uTail+uSwim*.8);p.y+=sin(pT*.9)*aB.x*aB.x*uFlap;p.y+=sin(uBr)*.005*(1.-aA.z);
+ p.z+=sin(pT*.8+p.x*3.6)*aA.w*(uTail+uSwim*.8);p.y+=sin(pT*.9)*aB.x*aB.x*pF;p.y+=sin(uBr)*.005*(1.-aA.z);
  p.y+=abs(sin(pT))*.018*pG*(1.-uSwim);
  float w=smoothstep(uNk.x,uNk.y,q.x)*smoothstep(uNk.z-.16,uNk.z+.04,q.y)*(1.-aA.z);float an=pH*w;vec2 d=p.xy-vec2(uNk.x,uNk.z+.08);p.xy+=vec2(cos(an)*d.x+sin(an)*d.y,-sin(an)*d.x+cos(an)*d.y)-d;
  // a fighter's pose (see poser in battle.js): uPo = bend, reach, rear, paw. uPq = whip, twist. All zero everywhere else.

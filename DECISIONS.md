@@ -2,6 +2,8 @@
 
 Choices other people's code depends on. Add yours at the top as: date, name: what was decided and where it is in the code.
 
+- 2026-12-25: In Unnatural Selection's World nobody is waiting where you land. Each kind of animal gets a home that suits it (`LIVES` and `homeOf` in `public/labs/animals/life.js`), and its name shows only after you have found it (`S.seen`, saved with your progress). A new real species needs a line in `LIVES`.
+- 2026-12-25: The biomes are 320 m apart (`CW` in `world.js`). Plants and rocks are all remembered, but only those near or in front of the camera are drawn (`cull`), so add them with `place`, `fixed` or `grove`, not straight to the scene.
 - 2026-12-25: `public/` is the real source of the game. Edit it directly. `build.mjs` is no longer used.
 - 2026-12-25: The trailer file is sent by `worker.js`, not straight from Cloudflare, because phones need to ask for parts of a video.
 - 2026-12-25: Each place in space keeps its own picture quality (`Qs` in `public/labs/space/game.js`), so one heavy place doesn't make the others blurry.
