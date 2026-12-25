@@ -12,23 +12,31 @@ How to run it:
 
 To try it with two players, open the room link in a second, private browser window.
 
-## Who owns what
+## Who does what
 
-Nobody has been given a part yet. Replace each [name] with a first name or nickname only, because this repo is public. Until then, ask your person which part they are working on.
+People are named by their GitHub username.
 
-- [name]: Unnatural Selection, `public/labs/animals/`
-- [name]: Universe in a tank, `public/labs/space/`
-- [name]: Recipe for Disaster, `public/labs/kitchen/`
-- [name]: the planet, `public/hub/`, `public/index.html` and `public/labs/labs.js` (the list of places), `public/photos/`, `public/trailer/`
-- [name]: rooms, saving and going online, `public/shared/`, `server.mjs`, `worker.js`, `wrangler.jsonc`
+- PrishaMittal and vidhaan-jain, co-owners: ideas and basic gameplay
+- Shreehansolo: improving the gameplay, and the physics behind it
 
-Every part uses `public/shared/`. Tell the group before changing it, and have only one person change it at a time.
+The work is split by kind, not by folder, so two people can need the same file. That is why everybody claims a task and its files in TASKS.md first.
+
+## Where things are
+
+- `public/labs/animals/`: Unnatural Selection
+- `public/labs/space/`: Universe in a tank
+- `public/labs/kitchen/`: Recipe for Disaster
+- `public/hub/`, `public/index.html`: the planet you walk on. `public/labs/labs.js` is the list of places
+- `public/shared/`, `server.mjs`, `worker.js`: rooms, saving and going online. Every part uses `public/shared/`, so tell the group before changing it
+- `public/photos/`, `public/trailer/`: the public photo and video pages
 
 ## Rules for every Claude
 
 - Read TASKS.md and DECISIONS.md before starting.
 - Never work on main. Make a new branch for each task.
-- Stay in the area of the person you are working for. Ask them before changing anything outside it.
+- Before starting, claim the task: write it in your person's section of TASKS.md with the files or folder it will change, and ask your person to tell the group.
+- Look at open pull requests and everyone's claimed tasks first. Your person can see claims only once they are on GitHub, so ask them to check with the group too. If somebody has claimed a file you need, stop and tell your person. One goes first and merges, then the other pulls and starts.
+- Change only the files you claimed. If you need another one, ask your person, then add it to the claim.
 - Do one small task per branch.
 - Test the change before you commit it (see below), and commit when it works.
 - Don't push. Your person does that in GitHub Desktop. The one exception is when your person asks you to push.

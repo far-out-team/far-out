@@ -1,15 +1,17 @@
 # Tasks
 
-Each person has their own section, so two people rarely edit the same lines. Replace each [name] with a first name or nickname.
+Each person has their own section, so two people rarely edit the same lines. Before starting, add your task with the files or folder it will change, and tell the group. Tick it off when it is done. Write a task like this:
 
-## [name]
-- [ ] [first task]
+    - [ ] What you are doing. Files: public/labs/animals/battle.js
 
-## [name]
-- [ ] [first task]
+## PrishaMittal
+Ideas and basic gameplay. No tasks yet.
 
-## [name]
-- [ ] [first task]
+## vidhaan-jain
+Ideas and basic gameplay. No tasks yet.
+
+## Shreehansolo
+Improving the gameplay, and the physics behind it. No tasks yet.
 
 ## Not taken yet
 - [ ] Play the whole game on a real phone and write down what is wrong
@@ -18,6 +20,5 @@ Each person has their own section, so two people rarely edit the same lines. Rep
 - [ ] Ask somebody who knows biology to check Unnatural Selection
 
 ## To decide together
-- Who owns which part? Fill in "Who owns what" in CLAUDE.md
 - Who checks and merges pull requests?
-- Who publishes the game, and how often?
+- How often should the live game be updated?
