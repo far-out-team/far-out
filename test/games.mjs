@@ -12,4 +12,4 @@ await has('lake',"put(LAKE.x+Math.sin(2.98)*LAKE.r*1.12,LAKE.z+Math.cos(2.98)*LA
 await has('rock',"put(ROCK.x,ROCK.z);__hub.at.y+=4;sim(300)");await has('tune',"__hub.eggs.tune()");
 await has('ufo',"window.__ufo=20;{const u=__hub.eggs.ufoAt();put(u.x,u.z);sim(110)}");await a.ev("sim(300);window.__ufo=100");ok('the saucer puts you down',await a.ev("!__hub.eggs.riding&&__hub.at.y<5"));
 await has('dance',"put(-6.5,-19);sim(10);document.querySelector('[data-e=dance]').click();sim(110)");
-ok('the hat is locked',await a.ev("!EARNED[18][1](__hub.S)"));await has('ducks',"for(const d of __hub.eggs.ducks){put(d.x,d.z);sim(20)}");ok('and then it is yours',await a.ev("__hub.S.look.hat==18&&EARNED[19][1](__hub.S)"));console.log(errs(a))},90000)
+ok('the hat is locked',await a.ev("!EARNED['hat.18'][1](__hub.S)"));await has('ducks',"for(const d of __hub.eggs.ducks){put(d.x,d.z);sim(20)}");ok('and then it is yours',await a.ev("__hub.S.look.hat==18&&__hub.S.look.pal==2&&EARNED['hat.19'][1](__hub.S)"));console.log(errs(a))},90000)
