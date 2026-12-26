@@ -21,7 +21,7 @@ function makeZero(H){const{P,at,tone,noise,toast,button}=H,T=THREE,N=64;let left
  return{get active(){return left>0},
   // whether you float yourself: a mini game keeps your feet on the ground, so nobody can spoil your round
   get on(){return left>0&&!H.playing()&&!H.sky()},
-  press(){if(left>0||H.sky())return;if(rest>0){toast('Gravity needs a rest',`Try again in ${Math.ceil(rest)} seconds`,1800);return}if(H.playing()){toast('Finish your game first','',1800);return}start('');H.send(Date.now())},
+  press(){if(left>0)return;if(H.sky()){toast('Not here','Gravity can only be turned off on the planet',1800);return}if(rest>0){toast('Gravity needs a rest',`Try again in ${Math.ceil(rest)} seconds`,1800);return}if(H.playing()){toast('Finish your game first','',1800);return}start('');H.send(Date.now())},
   hear(name){if(left<=0)start(name)},
   // time spent in a lab or in another tab still counts
   away(dt){if(left>0){left-=dt;if(left<=0){rest=Math.max(0,rest+left);left=0;fall=9}}else rest=Math.max(0,rest-dt)},

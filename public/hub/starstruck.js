@@ -90,7 +90,7 @@ function makeStar(H){const{P,at,Net,others,tone,toast,esc}=H,T=THREE,C=P.C,TAU=M
    const id=on&&!hold&&!out&&!inn?closest():null,m=!on?'':hold?'Let go'+(H.touch?'':' (H)'):id?`Hold hands with ${nameOf(id)}`+(H.touch?'':' (H)'):'';if(btn.hidden!=!m)btn.hidden=!m;if(m&&btn.textContent!=m)btn.textContent=m}
  // which arm, and where the two hands meet
  const M0=V(0,0,0);function grip(a,p,r,low,q,qlow){const dx=q.x-p.x,dz=q.z-p.z,s=dx*Math.cos(r)-dz*Math.sin(r)>0?1:0;a.reach(s,V((p.x+q.x)/2,(p.y+q.y)/2+(low&&qlow?.2:low||qlow?.4:.62),(p.z+q.z)/2))}
- return{enter,leave,get ready(){return!!todo&&!todo.length},ground,solids,seats,tops,pads:[],press,letGo,GATE,trails,get on(){return on},get sc(){return sc},get holding(){return hold?.id||null},get asked(){return!!inn},get asking(){return!!out},answer,water:()=>null,squash(q){q.t=0;if(!squashed.includes(q))squashed.push(q)},
+ return{enter,leave,L,get ready(){return!!todo&&!todo.length},ground,solids,seats,tops,pads:[],press,letGo,GATE,trails,get on(){return on},get sc(){return sc},get holding(){return hold?.id||null},get asked(){return!!inn},get asking(){return!!out},answer,water:()=>null,squash(q){q.t=0;if(!squashed.includes(q))squashed.push(q)},
   // the other person's arm, seen from here
   arm(id,o,s){for(const i of[0,1])o.a.reach(i,null);const h=s.h;if(!h||h[1]!=2)return;const mine=h[0]===Net.self,q=mine?hold?.id==id&&at:others.get(h[0]),b=mine||Net.peers.get(h[0])?.h;if(!q||!b||!mine&&(b[0]!==id||b[1]!=2))return;grip(o.a,o,o.r,o.pose==8,q,mine?H.lying():q.pose==8)},
   // two people who hold hands stay together

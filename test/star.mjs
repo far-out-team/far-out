@@ -8,8 +8,8 @@ for(const[n,f]of[['mushroom','q=>q.at'],['umbrella','q=>!q.at&&!q.o?.userData.go
 // chairs
 const c=await a.ev("(()=>{const H=__hub,s=H.P.seats.find(s=>s[5]==1);put(s[0],s[1]);sim(3);H.emote('sit');sim(10);const l=H.pose.lying;H.keys.w=1;sim(12);rest();return[!!l,l&&l.k,!H.pose.lying]})()");ok('Sit on a beach chair lies down, walking gets up',c[0]&&c[1]==1&&c[2],JSON.stringify(c));
 // climbing
-const k=await a.ev("(()=>{const H=__hub;H.at.set(19,H.P.ground(19,3,-90),-90);let c=0,top=0;sim(420,()=>{go(0,-90);if(H.pose.clim)c++;top=Math.max(top,H.at.y);return H.at.y>20});rest();return[c,top]})()");ok('the skeleton can be climbed to the top',k[0]>40&&k[1]>20,k.map(v=>v.toFixed(1)).join(' '));
-const d=await a.ev("(()=>{const H=__hub;H.at.set(5.75,H.P.ground(5.75,3,-46),-46);sim(5);const n=sim(500,()=>{if(H.lab)return 1;go(8.75,-70)});rest();const l=H.lab&&H.lab.id;H.goOut();sim(20);return l})()");ok('its door still leads into Unnatural Selection',d=='animals',d);
+const k=await a.ev("(()=>{const H=__hub;H.at.set(22,H.P.ground(22,3,-114),-114);let c=0,top=0;sim(420,()=>{go(3,-114);if(H.pose.clim)c++;top=Math.max(top,H.at.y);return H.at.y>20});rest();return[c,top]})()");ok('the skeleton can be climbed to the top',k[0]>40&&k[1]>20,k.map(v=>v.toFixed(1)).join(' '));
+const d=await a.ev("(()=>{const H=__hub;H.at.set(8.75,H.P.ground(8.75,3,-70),-70);sim(5);const n=sim(500,()=>{if(H.lab)return 1;go(11.75,-94)});rest();const l=H.lab&&H.lab.id;H.goOut();sim(20);return l})()");ok('its door still leads into Unnatural Selection',d=='animals',d);
 // the island
 await a.ev("{const l=LABS.find(l=>l.id=='starstruck');const d=__hub.P.doors.find(d=>d.L==l);put(d.x+d.fx*4,d.z+d.fz*4);sim(20)}1");ok('the gate offers Starstruck',/Starstruck/.test(await a.ev("document.getElementById('enter').innerText")));
 await a.ev("document.getElementById('enter').click();sim(60);1");ok('it takes you to the island',await a.ev("__hub.star.on&&__hub.at.y>100"),await a.ev("[__hub.at.x,__hub.at.y,__hub.at.z].map(v=>v.toFixed(1)).join()"));

@@ -59,6 +59,7 @@ Start the game first, then run one in another terminal. They open a hidden Chrom
 
 - `node test/room.mjs` and `node test/tough.mjs`: private rooms. Run these after any change in `public/shared/`, `server.mjs` or `worker.js`
 - `node test/games.mjs`, `node test/gamesroom.mjs`, `node test/places.mjs`, `node test/roads.mjs`, `node test/globe.mjs`, `node test/beast.mjs`, `node test/art.mjs`, `node test/artjoin.mjs`, `node test/zero.mjs`, `node test/map.mjs`, `node test/unlocks.mjs`, `node test/petroom.mjs`: the planet
+- `node test/tunnel.mjs`: jumping into the tunnel, the fall, the far side, and all of it with a friend
 - `node test/back.mjs`: every way back out, deleting your own animals, and the tip about Shift
 - `node test/battle.mjs`, `node test/edit.mjs`, `node test/share.mjs`, `node test/world.mjs`: Unnatural Selection
 - `node test/group.mjs unit` (or `cup`, `team`, `leave`, `watch`): tournaments and two against two, with four or five browsers. `node test/fourperf.mjs` measures how smooth they are
