@@ -10,6 +10,7 @@ Ideas and basic gameplay. No tasks yet.
 ## vidhaan-jain
 Ideas and basic gameplay.
 
+- [x] Make the music garden simple: only instruments and loops, and everything else behind an Advanced production switch. Files: public/hub/music.js, public/index.html (style), test/simple.mjs (new), and one line in test/jam.mjs, test/loops.mjs and test/loopvol.mjs that turns the switch on
 - [x] A volume for every loop in the music garden, under Volumes, on top of the volume of its instrument. Friends hear it too. Files: public/hub/music.js, public/shared/net.js (a loop's note may carry its loudness), public/index.html (style), test/loopvol.mjs (new)
 - [x] Make the animal biomes feel lived in: bigger, with animals to find. Files: world.js, life.js, game.js, creature.js and index.html in public/labs/animals/, and test/world.mjs
 - [x] Lay the planet out like the Crossroads design. Files: public/labs/labs.js, public/hub/ (world.js, main.js, games.js, secrets.js, map.js), public/index.html, test/roads.mjs, test/games.mjs, test/gamesroom.mjs
