@@ -134,7 +134,7 @@ function makeBand(H){const{P,at}=H,M=P.music,buf=new Map,heard=new Map,mine=[];l
  // and a new speed changes them all.
  // A loop is {id, i: instrument, s: the beat it starts from, from: when it is first heard, len: beats, off, raw, ev: [[beat, note code, how long it is held, beat as it was really played], ...], vol: how loud, 0 to 150, on top of the volume of the instrument}.
  // Notes are moved to the nearest quarter of a beat, so everything is exactly together. raw: play them as they were played
- const LV=v=>(v/100)**1.6;const jam=(()=>{let bpm=Math.max(40,Math.min(220,+H.S?.bpm||100)),on=false,t0=null,done=0,sent=0,bars=Math.max(1,Math.min(16,Math.round(+H.S?.bars)||2)),rec=null,tail=null,loops=[],id=0,seen='',lit=-1,open=false,mix=false;
+ const LV=v=>(v/100)**1.6;/* a loop's own volume has no control in sight without Advanced production, so it doesn't count then */const lvol=l=>adv()?l.vol:100;const jam=(()=>{let bpm=Math.max(40,Math.min(220,+H.S?.bpm||100)),on=false,t0=null,done=0,sent=0,bars=Math.max(1,Math.min(16,Math.round(+H.S?.bars)||2)),rec=null,tail=null,loops=[],id=0,seen='',lit=-1,open=false,mix=false;
   // AHEAD: how many seconds early a sound is handed to the sound card. NET: how early a loop's notes are sent to friends, so that they arrive in time
   const AHEAD=.2,NET=.7,MAX=8,STEP=4,e=H.jam,beat=()=>t0==null?0:(clock()-t0)*bpm/60,still=()=>{if(!on&&!loops.length&&!rec)t0=null},when=x=>t0+x*60/bpm;
   // ---- one beat for everybody in the garden. j = [speed, when beat 0 was, when that was decided, by whom, now, [[player, how late their messages seem to be], ...]], all in the sender's own time.
@@ -159,7 +159,7 @@ function makeBand(H){const{P,at}=H,M=P.music,buf=new Map,heard=new Map,mine=[];l
   // the same note twice on one spot is one note
   const tidy=l=>{const m=new Map;for(const q of l.ev){const k=q[0]+'.'+q[1]%200,o=m.get(k);if(!o||(q[2]??0)>(o[2]??0))m.set(k,q)}l.ev=[...m.values()]};
   // Stopped just before the loop starts again: the sound card and friends are already a little further, so hand them the first notes now
-  const catchUp=l=>{const b=beat(),net=[];due(l,b-.25,done,(x,c,h)=>{if(!isOff(c)){sound(l.i,c,when(x),near*LV(l.vol),'l'+l.id,h==null?h:h*60/bpm);show(l.i,c)}});if(H.peers.size)due(l,b+.1*bpm/60,sent,(x,c)=>net.push([c+LOOP,Math.round(toDate(when(x))),l.i,l.vol]));if(net.length)tell(net)};
+  const catchUp=l=>{const b=beat(),net=[];due(l,b-.25,done,(x,c,h)=>{if(!isOff(c)){sound(l.i,c,when(x),near*LV(lvol(l)),'l'+l.id,h==null?h:h*60/bpm);show(l.i,c)}});if(H.peers.size)due(l,b+.1*bpm/60,sent,(x,c)=>net.push([c+LOOP,Math.round(toDate(when(x))),l.i,lvol(l)]));if(net.length)tell(net)};
   const finish=early=>{const r=rec;rec=null;if(r?.ev.length){if(early){r.len=Math.min(r.len,Math.max(4,Math.ceil((beat()-r.s)/4-.12)*4));r.from=r.s+r.len}r.ev=r.ev.filter(q=>q[3]<r.len);for(const q of r.ev){snap(r,q);if(BAND[r.i].hold)q[2]=Math.min(q[2]??r.len-q[0],r.len)}tidy(r);loops.push(r);tail=early?null:r;if(early)catchUp(r)}else{if(r&&!early)H.toast('Nothing was played','Press Record and play along with the beat.',2600);still()}draw()};
   // You play along with what you hear, and the sound leaves the speakers a little late (a lot late with wireless headphones). So a note belongs that much earlier
   const heardAt=(at=clock())=>{const a=H.audio()?.ac;return (at-t0)*bpm/60-Math.min(.35,Math.max(0,a?.outputLatency||a?.baseLatency||0))*bpm/60};
@@ -180,8 +180,8 @@ function makeBand(H){const{P,at}=H,M=P.music,buf=new Map,heard=new Map,mine=[];l
   const run=here=>{share(here);if(open!=here){open=here;draw()}if(!here){edit.close(true);if(rec)rec=null;if(on){on=false;draw()}if(t0!=null)done=sent=beat();still();return}if(t0==null){paint();return}const b=beat(),to=b+AHEAD*bpm/60,far=b+NET*bpm/60;if(b-done>2)done=b-.001;if(b-sent>2)sent=b-.001;
    for(let k=Math.floor(done)+1;k<=to;k++)if(k>=0&&(on||rec&&k<rec.s+(rec.len)&&k>=rec.s-4))tick(when(k),k%4==0);
    // what is being recorded counts already: its second round must not miss the first note
-   const L=rec?[...loops,rec]:loops,out=[],net=[];for(const l of L){if(l.off)continue;due(l,done,to,(x,c,h)=>{if(!isOff(c))out.push([x,l,c,h])});if(H.peers.size)due(l,sent,far,(x,c)=>net.push([x,c,l.i,l.vol]))}
-   done=Math.max(done,to);sent=Math.max(sent,far);out.sort((a,b)=>a[0]-b[0]);for(const[x,l,c,h]of out){sound(l.i,c,when(x),near*LV(l.vol),'l'+l.id,h==null?h:h*60/bpm);setTimeout(()=>show(l.i,c),Math.max(0,when(x)-clock())*1000)}
+   const L=rec?[...loops,rec]:loops,out=[],net=[];for(const l of L){if(l.off)continue;due(l,done,to,(x,c,h)=>{if(!isOff(c))out.push([x,l,c,h])});if(H.peers.size)due(l,sent,far,(x,c)=>net.push([x,c,l.i,lvol(l)]))}
+   done=Math.max(done,to);sent=Math.max(sent,far);out.sort((a,b)=>a[0]-b[0]);for(const[x,l,c,h]of out){sound(l.i,c,when(x),near*LV(lvol(l)),'l'+l.id,h==null?h:h*60/bpm);setTimeout(()=>show(l.i,c),Math.max(0,when(x)-clock())*1000)}
    if(net.length){net.sort((a,b)=>a[0]-b[0]||isOff(b[1])-isOff(a[1]));tell(net.map(([x,c,i,v])=>[c+LOOP,Math.round(toDate(when(x))),i,v]))}
    if(rec&&b>=rec.s+rec.len-.02)finish(false);paint()};
   return{redraw:draw,metro,speed,record,took,let:letNote,left,run,edit,apart,toClock,NET,when,get loops(){return loops},get bpm(){return bpm},get on(){return on},get rec(){return rec},get beat(){return beat()},get start(){return t0},get bars(){return bars},set bars(v){length(v)}}})();
