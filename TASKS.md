@@ -18,6 +18,7 @@ Ideas and basic gameplay.
 - [x] Turn gravity off on the planet for ten seconds. Files: public/hub/zero.js, public/hub/main.js, public/hub/games.js, public/index.html, public/shared/net.js, public/shared/alien.js, test/zero.mjs
 - [x] More accessories and pets in the dressing room, some of them earned in the mini games. Files: public/shared/alien.js, public/hub/ (closet.js, secrets.js, main.js, unlocks.js (new), pals.js (new)), public/index.html, test/unlocks.mjs and test/petroom.mjs (new), test/games.mjs
 - [x] Tournaments for 3 to 8 players and two against two in Unnatural Selection. Files: public/labs/animals/ (group.js (new), friends.js, battle.js, game.js, index.html), public/shared/match.js (`quick` only), test/group.mjs (new)
+- [x] Bring the Unnatural Selection building to life. Files: public/hub/beast.js (new), public/hub/museum.js, public/hub/main.js (three small lines), public/index.html (one script), test/beast.mjs (new)
 - [x] Add a drawing garden where New area 1 was. Files: public/hub/art.js (new), public/labs/labs.js, public/hub/ (world.js, main.js, map.js), public/shared/net.js, public/shared/alien.js, public/index.html, test/art.mjs
 - [x] Make the map something you click: every place takes you there, and friends show with their names. Files: public/hub/map.js, public/hub/main.js, public/index.html, test/map.mjs (new)
 
