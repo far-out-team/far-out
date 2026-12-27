@@ -1,7 +1,7 @@
 // The map in the Map sheet, drawn like the team's Crossroads design. You land in the middle and -z is down, so left on the map is +x.
 // Places come from LABS and PLAY, so moving one there moves it here too. Sizes are the design's own.
 // Every place is something to click: data-go and data-mini are answered by the sheet in main.js. planetMap.people draws who is where, on top.
-const planetMap=(()=>{const S=5/1.3/* pixels to a metre */,OX=640,OY=744,CX=720,CY=800,R=632,X=x=>OX-x*S,Y=z=>OY-z*S,I='#3a1130',P='#5a2a63',B='#f6ddd2',f=n=>n.toFixed(1);
+const planetMap=(()=>{const S=5,OX=640,OY=744,CX=720,CY=800,R=632,X=x=>OX-x*S,Y=z=>OY-z*S,I='#3a1130',P='#5a2a63',B='#f6ddd2',f=n=>n.toFixed(1);
  // little pictures, each drawn around 0,0
  const st=(c,w=5)=>`fill="${c}" stroke="${P}" stroke-width="${w}"`,star=(x,y,r)=>`<path transform="translate(${x} ${y})" fill="#ffd84a" d="${Array.from({length:10},(_,i)=>{const q=i%2?r*.45:r,a=i/10*2*Math.PI-Math.PI/2;return(i?'L':'M')+f(Math.cos(a)*q)+' '+f(Math.sin(a)*q)}).join('')}Z"/>`,
  blobs=[[-32,-22,24,'#7fe3a0'],[-26,26,21,'#ff8fc8'],[26,22,23,'#7cc4ff']].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" ${st(c)}/><circle cx="${x-7}" cy="${y-2}" r="3.5" fill="${I}"/><circle cx="${x+7}" cy="${y-2}" r="3.5" fill="${I}"/>`).join(''),
@@ -25,7 +25,7 @@ const planetMap=(()=>{const S=5/1.3/* pixels to a metre */,OX=640,OY=744,CX=720,
   stars:`<circle r="52" fill="#2a2360" stroke="${P}" stroke-width="6"/><path d="M-34-14L-14 8M-2-30L18-10M-6 8L16 28" stroke="#ff8fc8" stroke-width="6" stroke-linecap="round"/>${star(-10,12,15)}${star(24,-6,15)}${star(20,32,15)}`,
   bop:blobs+`<g transform="translate(24 -34) rotate(42)"><rect x="8" y="-6" width="52" height="12" rx="5" ${st('#fff0dc',4)}/><rect x="-20" y="-20" width="32" height="40" rx="6" ${st('#e4553a')}/></g>`},
   // how far under the middle of a picture its name goes, from the design
-  DY={space:158,kitchen:128,animals:62,wardrobe:62,park:-104,music:72,field:62,soon:92,starstruck:54,art:62,tunnel:72,hoops:66,stars:66,bop:-118},DX={art:-6,tunnel:16};
+  DY={space:158,kitchen:128,animals:62,wardrobe:62,park:-104,music:72,field:62,soon:92,starstruck:54,art:62,tunnel:72,hoops:66,stars:66,bop:-118},DX={art:-6,tunnel:30};
  const plate=(x,y,t,g,sub,hue)=>{const z=[...t],w=z.length*(g?19.5:14.6)+(g?34:22),h=g?96:40;return`<path d="M${f(x-w/2+10)} ${y}H${f(x+w/2)}V${y+h-10}L${f(x+w/2-10)} ${y+h}H${f(x-w/2)}V${y+10}Z" fill="#3a1130"/><text class="ml${g?' g':''}" x="${f(x)}" y="${y+(g?40:29)}" text-anchor="middle" fill="#fff0dc">${t}</text>${sub?`<text class="ms" x="${f(x)}" y="${y+80}" text-anchor="middle" fill="${hue}">${sub}</text>`:''}`};
  const road=(l,c,w,o='')=>{const[a,b]=l.at,d=Math.hypot(a,b);let p='';for(let i=0;i<=14;i++){const t=i/14,k=Math.sin(t*Math.PI)*3.2;p+=(i?'L':'M')+f(X(a*t-b/d*k))+' '+f(Y(b*t+a/d*k))}return`<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${o}/>`};
  // where a line from the landing spot in direction a meets the edge

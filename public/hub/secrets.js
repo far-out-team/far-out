@@ -10,7 +10,7 @@ const SECRETS=[
  {id:'tune',name:'Shooting stars',hint:'Finish a tune in the music garden and look up.'},
  {id:'ufo',name:'Taken for a ride',hint:'A saucer visits every few minutes. Stand in its light.'},
  {id:'dance',name:'Dance partner',hint:'Dance right next to somebody who lives here.'}];
-const DUCKS=[[-17.5,-32],[56.5,-49],[-95,-40],[-58,-70],[104,109],[-39,88],[5,60]],ROCK={x:-12,z:139,r:1.7};
+const DUCKS=[[-13.5,-24.5],[43.5,-37.5],[-73,-31],[-45,-54],[80,84],[-29.5,62],[4,46]],ROCK={x:-6,z:108,r:1.7};
 const SECRETCLEAR=(x,z)=>Math.hypot(x-ROCK.x,z-ROCK.z)>4&&DUCKS.every(d=>Math.hypot(x-d[0],z-d[1])>1.6);
 
 /* H: {P, at, S, others, LOCALS, save, toast, tone, noise, splash, body(), emote(), speed(), vy(), hop(v), drop(vx,vy,vz), speak(o,text), esc, busy(), wear(number, list in WEAR: a hat if left out)} */

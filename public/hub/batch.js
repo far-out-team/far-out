@@ -2,7 +2,7 @@
 // so pieces that hold still are joined into a few big ones that look exactly the same. Parts that move together, such as a head with its hat, are joined too. You don't need to mark anything:
 // a piece that moves, changes colour or gets hidden later is noticed the same frame and drawn on its own again.
 /* makeBatch(sc): call step() before every picture. The first pictures are used to see what moves. */
-function makeBatch(sc){const T=THREE,CELL=84,own=m=>Object.prototype.hasOwnProperty.call(m,'onBeforeCompile'),V=new T.Vector3,N3=new T.Matrix3;let n=0,watch=[],mats=[],first=null,big=[],thawed=0;
+function makeBatch(sc){const T=THREE,CELL=64,own=m=>Object.prototype.hasOwnProperty.call(m,'onBeforeCompile'),V=new T.Vector3,N3=new T.Matrix3;let n=0,watch=[],mats=[],first=null,big=[],thawed=0;
  const pose=o=>{const p=o.position,q=o.quaternion,s=o.scale;return[p.x,p.y,p.z,q.x,q.y,q.z,q.w,s.x,s.y,s.z]};
  const moved=(o,w)=>{const p=o.position,q=o.quaternion,s=o.scale;return p.x!==w[0]||p.y!==w[1]||p.z!==w[2]||q.x!==w[3]||q.y!==w[4]||q.z!==w[5]||q.w!==w[6]||s.x!==w[7]||s.y!==w[8]||s.z!==w[9]};
  const tint=m=>{const c=m.color,e=m.emissive;return[c.r,c.g,c.b,e?e.r:0,e?e.g:0,e?e.b:0,m.emissiveIntensity||0,m.roughness||0,m.metalness||0,m.opacity,m.envMapIntensity||0]};
