@@ -28,6 +28,8 @@ const FLIPSIDE=[
  {id:'flip3',name:'New area 2',line:'Coming soon',at:[52,37],shape:'dome',glow:'#5fd0c0'},
  {id:'flip4',name:'Rollercoaster',line:'Under construction',at:[-46,43],shape:'rails',glow:'#b48cf0'},
  {id:'flip5',name:'New area 3',line:'Coming soon',at:[-60,-30],shape:'site',glow:'#f2dc55'}];
+/* The frozen pool on the Flipside where you skate (hub/rink.js), measured from its middle: r is how wide the ice is. */
+const RINK={at:[25,61],r:13.5};
 /* The caves under the Flipside (hub/caves.js), measured from its middle too. Points are [x, height, z], and 0 is the ground.
    mouths: the open ramps you walk down. paths: the tunnels. rooms: r how wide, y the floor, h how high; lake is the width of the water in it. */
 const CAVES={
