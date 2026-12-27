@@ -20,14 +20,21 @@ const LABS=[
  {id:'art',name:'Drawing garden',line:'Draw on giant flowers with friends',at:[88,-23],r:14,shape:'art',glow:'#ffb04a'},
  {id:'tunnel',name:'The tunnel',line:'Jump in and fall right through the planet',dig:true,at:[56,-21],r:14,shape:'tunnel',glow:'#f2dc55'}];
 /* The Flipside: the other side of the planet, where the tunnel comes out (hub/flipside.js). FLIP is where it is: x and z of its middle, y of its ground, H metres from the ground to the core, R how far you can walk.
-   Its places are in FLIPSIDE, with at measured from the middle. They are all still to come. Shapes: 'site' (crane), 'tower', 'wheel', 'dome' and 'rails'. */
-const FLIP={x:-300,y:140,z:-300,H:140,R:82};
+   Its places are in FLIPSIDE, with at measured from the middle. They are all still being built. Shapes: 'site' (crane), 'tower' (the tallest building ever), 'wheel', 'dome' and 'rails' (the station of the rollercoaster, whose track runs over the whole land). */
+const FLIP={x:-300,y:140,z:-300,H:140,R:94};
 const FLIPSIDE=[
- {id:'flip1',name:'New area 1',line:'Coming soon',at:[4,-52],shape:'site',glow:'#f2dc55'},
- {id:'flip2',name:'New area 2',line:'Coming soon',at:[51,-14],shape:'wheel',glow:'#ff8f7a'},
- {id:'flip3',name:'New area 3',line:'Coming soon',at:[34,43],shape:'dome',glow:'#5fd0c0'},
- {id:'flip4',name:'New area 4',line:'Coming soon',at:[-27,47],shape:'rails',glow:'#b48cf0'},
- {id:'flip5',name:'New area 5',line:'Coming soon',at:[-51,-10],shape:'tower',glow:'#7cc4ff'}];
+ {id:'flip1',name:'The tallest building ever',line:'Under construction',at:[0,-68],shape:'tower',glow:'#7cc4ff'},
+ {id:'flip2',name:'New area 1',line:'Coming soon',at:[57,-32],shape:'wheel',glow:'#ff8f7a'},
+ {id:'flip3',name:'New area 2',line:'Coming soon',at:[52,37],shape:'dome',glow:'#5fd0c0'},
+ {id:'flip4',name:'Rollercoaster',line:'Under construction',at:[-46,43],shape:'rails',glow:'#b48cf0'},
+ {id:'flip5',name:'New area 3',line:'Coming soon',at:[-60,-30],shape:'site',glow:'#f2dc55'}];
+/* The caves under the Flipside (hub/caves.js), measured from its middle too. Points are [x, height, z], and 0 is the ground.
+   mouths: the open ramps you walk down. paths: the tunnels. rooms: r how wide, y the floor, h how high; lake is the width of the water in it. */
+const CAVES={
+ mouths:[[[3,.3,24],[5,-6.6,42]],[[24,.3,-2],[42,-6.6,0]],[[-24,.3,0],[-42,-6.6,2]]],
+ paths:[[[5,-6.6,42],[8,-11.2,53],[12,-15,64]],[[42,-6.6,0],[53,-11.2,3],[63,-15,7]],[[-42,-6.6,2],[-53,-11.2,4],[-63,-15,7]],
+  [[22,-15,72],[42,-16.4,62],[60,-16.4,42],[72,-15,22]],[[4,-15,78],[-22,-16,72],[-38,-16,60],[-56,-16.2,40],[-72,-15,16]],[[74,-15,2],[62,-17,-24],[38,-17.6,-46],[14,-17,-46]],[[-72,-15,0],[-58,-17,-26],[-34,-17.6,-44],[2,-17,-45]]],
+ rooms:[{id:'lake',name:'The blue lake',at:[14,77],r:16,y:-15,h:12.5,lake:10.5},{id:'hall',name:'The crystal hall',at:[77,10],r:15.5,y:-15,h:13},{id:'geode',name:'Inside a geode',at:[-74,8],r:11.5,y:-15,h:9.5},{id:'worms',name:'The glow-worm cave',at:[-34,65],r:8.5,y:-16,h:7},{id:'deep',name:'The biggest crystal',at:[8,-45],r:11,y:-17,h:11.5}]};
 // The five coloured zones, as directions from the landing spot in degrees (0 is +x, 90 is +z). dots draws a dotted line where the zone starts.
 const ZONES=[{name:'Universe in a tank',hue:'#7cc4ff',from:40.4,to:131.6,dots:1},{name:'Fun areas',hue:'#ff8fc8',from:131.6,to:189.1,dots:1},{name:'Recipe for Disaster',hue:'#ff8a45',from:189.1,to:226.4},{name:'Unnatural Selection',hue:'#7fe3a0',from:226.4,to:321.3,dots:1},{name:'Under construction',hue:'#f2dc55',from:321.3,to:400.4,dots:1}];
 // The ground right around a game always has the colour of that game.
