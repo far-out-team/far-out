@@ -26,6 +26,7 @@ Ideas and basic gameplay.
 - [x] A bigger planet, a smaller Starstruck gate, and a tunnel through the core to a new area, the Flipside. Files: public/hub/flipside.js (new), public/labs/labs.js, public/hub/ (world.js, main.js, map.js, games.js, secrets.js, pet.js, zero.js, lobby.js, starstruck.js, batch.js), public/index.html, test/tunnel.mjs (new), test/planet.mjs, test/star.mjs, test/gamesroom.mjs
 - [x] Add a drawing garden where New area 1 was. Files: public/hub/art.js (new), public/labs/labs.js, public/hub/ (world.js, main.js, map.js), public/shared/net.js, public/shared/alien.js, public/index.html, test/art.mjs
 - [x] Make the map something you click: every place takes you there, and friends show with their names. Files: public/hub/map.js, public/hub/main.js, public/index.html, test/map.mjs (new)
+- [x] Look around while you walk: dragging turns only the view, and you keep walking the same way. Files: public/hub/main.js (`way`, `turn` and one line in `walk`), test/turn.mjs (new)
 
 ## Shreehansolo
 Improving the gameplay, and the physics behind it.
