@@ -10,6 +10,7 @@ Ideas and basic gameplay. No tasks yet.
 ## vidhaan-jain
 Ideas and basic gameplay.
 
+- [x] Make the Recipe for Disaster building bigger, as tall as the other two games. Files: public/hub/world.js (the `pot` shape, and `ground` for the edge of its plate), public/labs/labs.js (its `r` and `k`, `zoneAt`), public/hub/map.js (its picture), public/hub/main.js (its sign and Chef Blink)
 - [x] Make the music garden simple: only instruments and loops, and everything else behind an Advanced production switch. Files: public/hub/music.js, public/index.html (style), test/simple.mjs (new), and one line in test/jam.mjs, test/loops.mjs and test/loopvol.mjs that turns the switch on
 - [x] A volume for every loop in the music garden, under Volumes, on top of the volume of its instrument. Friends hear it too. Files: public/hub/music.js, public/shared/net.js (a loop's note may carry its loudness), public/index.html (style), test/loopvol.mjs (new)
 - [x] Make the animal biomes feel lived in: bigger, with animals to find. Files: world.js, life.js, game.js, creature.js and index.html in public/labs/animals/, and test/world.mjs
