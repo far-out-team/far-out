@@ -11,7 +11,7 @@
 const LABS=[
  {id:'animals',name:'Unnatural Selection',line:'Build an animal that survives',short:'Build an animal',page:'labs/animals/index.html',duel:'Animal fight',at:[10,-80],r:31,road:1,shape:'museum',glow:'#8dff9a'},
  {id:'space',name:'Universe in a tank',line:'Change the rules of space and watch',short:'Play with space',page:'labs/space/index.html',duel:'Copy that world',at:[0,76],r:16,k:1.45,road:1,shape:'globe',glow:'#8fb8ff'},
- {id:'kitchen',name:'Recipe for Disaster',line:'Throw things in, see what you made',short:'Cook something strange',page:'labs/kitchen/index.html',duel:'Cook-off',at:[-100,1],r:26,k:2.3,road:1,shape:'pot',glow:'#ffb04a'},
+ {id:'kitchen',name:'Recipe for Disaster',line:'Throw things in, see what you made',short:'Cook something strange',page:'labs/kitchen/index.html',duel:'Cook-off',at:[-100,1],r:30,k:3.4,road:1,shape:'pot',glow:'#ffb04a'},
  {id:'wardrobe',name:'Dressing room',line:'Try on outfits, hats and wings',room:true,at:[69,-53],shape:'wardrobe',glow:'#ff8fc8'},
  {id:'park',name:'Playground',line:'Super slides, swings and a pool',at:[47,57],r:27,shape:'park',glow:'#2fc4d8'},
  {id:'music',name:'Music garden',line:'Play the plants, dance with friends',at:[-80,-70],r:17,shape:'music',glow:'#c98aff'},
