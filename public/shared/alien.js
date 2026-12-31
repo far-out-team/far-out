@@ -120,14 +120,14 @@ function makeAlien(look={}){
   return f});
  joinParts(g);
  const rest=[-1,1].map(s=>new T.Vector3(s*.17,-.38,.085)),rl=rest[0].length(),rv=new T.Vector3,rm=new T.Matrix4,hold=[null,null];rest.forEach(v=>v.normalize());
- let ph=look.t??Math.random()*9,t0=look.t??Math.random()*5,em='',et=0,sp=0,pose='',pk=0,pq=0,blades=null,sw=0;
+ let ph=look.t??Math.random()*9,t0=look.t??Math.random()*5,em='',et=0,sp=0,pose='',pk=0,pq=0,blades=null,sw=0,dizzy=null,ko=0;
  return{g,h,A,look:L,get emote(){return em},height:1.95+(L.hat==4?.1:tall)+(L.back==5?.45:0),
   play(e,d=2.6){em=e;et=d},
-  // How the body is held on a ride: 'slide', 'swing' (k is the swing's angle), 'swim', 'lift', 'play' (at an instrument), 'float' (no gravity), 'draw' (k is how busy the arm is), 'lie' (k 1 on a beach chair), 'climb', 'skate' (k is how far it has spun, the third number how much it leans) or ''.
+  // How the body is held on a ride: 'slide', 'swing' (k is the swing's angle), 'swim', 'lift', 'play' (at an instrument), 'float' (no gravity), 'draw' (k is how busy the arm is), 'lie' (k 1 on a beach chair), 'climb', 'skate' (k is how far it has spun, the third number how much it leans), 'ko' (knocked out by a snowball, with stars) or ''.
   // The hand on side s (0 or 1) reaches for a point in the world, to hold somebody else's. null lets go.
   reach(s,p){if(!p&&hold[s])A[s].scale.setScalar(1);hold[s]=p},
   pose(p='',k=0,q=0){pose=p;pk=k;pq=q},get posed(){return pose},
-  tick(dt,speed=0,air=false,gaze=null){t0+=dt;sp+=(speed-sp)*Math.min(1,dt*10);ph+=dt*(3+sp*2.1);if(et>0&&(et-=dt)<=0)em='';if(sp>.6&&em&&em!='wave')em='';if(pose)air=false;
+  tick(dt,speed=0,air=false,gaze=null){t0+=dt;sp+=(speed-sp)*Math.min(1,dt*10);ph+=dt*(3+sp*2.1);if(et>0&&(et-=dt)<=0)em='';if(sp>.6&&em&&em!='wave'&&em!='throw')em='';if(pose)air=false;
    const k=Math.min(1,sp/3),w=Math.sin(ph),w2=Math.sin(ph*2);b.position.set(0,Math.abs(w)*.055*k+Math.sin(t0*1.8)*.008,0);b.rotation.set(k*.12,0,w*.035*k);h.rotation.set(0,Math.sin(t0*.6)*.18*(1-k),0);
    F[0].rotation.set(w*.85*k,0,0);F[1].rotation.set(-w*.85*k,0,0);A[0].rotation.set(-w*.7*k,0,-.06);A[1].rotation.set(w*.7*k,0,.06);
    if(L.feet==4&&!air){const q=Math.sin(ph*.5);F[0].rotation.x=q*.45*k;F[1].rotation.x=-q*.45*k;b.position.y=.03;b.rotation.z=q*.08*k}else if(L.feet==4)b.position.y=.03;
@@ -151,6 +151,11 @@ function makeAlien(look={}){
    // skates come out by themselves
    if(blades?blades[0].visible!=(pose=='skate'):pose=='skate'){if(!blades){const m=new T.MeshStandardMaterial({color:0xdfe9f5,roughness:.2,metalness:.7});blades=F.map(f=>{const o=new T.Mesh(new T.BoxGeometry(.035,.09,.46),m);o.position.set(0,-.265,.05);f.add(o);return o})}for(const o of blades)o.visible=pose=='skate'}
    if(pose=='skate'){const q=Math.sin(t0*(2.2+sp*.32)),k=Math.min(1,sp/3.5),up=pk>0?1:0;b.position.set(0,.08+.03*k,0);b.rotation.set(up?0:.10+.24*k,pk,pq+(up?0:q*.10*k));if(up){A[0].rotation.set(-1.2,0,.75);A[1].rotation.set(-1.2,0,-.75);F[0].rotation.set(0,0,.10);F[1].rotation.set(.55,0,-.16);h.rotation.set(-.1,0,0)}else{const l=Math.max(0,q),r=Math.max(0,-q);F[0].rotation.set(.75*l*k-.18*k,0,-.42*l*k);F[1].rotation.set(.75*r*k-.18*k,0,.42*r*k);A[0].rotation.set(.25*k+q*.4*k,0,-.55-.35*k);A[1].rotation.set(.25*k-q*.4*k,0,.55+.35*k);h.rotation.set(-.16*k,Math.sin(t0*.6)*.18*(1-k),0)}}
+   if(em=='throw'){const u=Math.min(1,Math.max(0,1-et/.4)),q=u<.35?u/.35:1-(u-.35)/.65*2.2;A[1].rotation.set(-1.5-q*1.35,0,.35);A[0].rotation.set(.5*q,0,-.7);b.rotation.y+=q*.35}
+   // knocked out: flat on the back, with stars going round over the head
+   if(pose=='ko'||ko>.01){ko+=((pose=='ko'?1:0)-ko)*Math.min(1,dt*(pose=='ko'?11:7));b.position.set(0,.33*ko,.7*ko);b.rotation.set(-PI/2*ko,0,Math.sin(t0*2.2)*.06*ko);if(pose=='ko'){F[0].rotation.set(-.25,0,-.3);F[1].rotation.set(.1,0,.3);A[0].rotation.set(-.2,0,-1.75);A[1].rotation.set(-.2,0,1.75);h.rotation.set(.1,0,Math.sin(t0*3)*.22)}
+    if(!dizzy){dizzy=new T.Group;const s=new T.Shape,m=new T.MeshBasicMaterial({color:0xffd84a,side:T.DoubleSide});for(let i=0;i<10;i++){const a=i*PI/5,r=i%2?.055:.13;s[i?'lineTo':'moveTo'](Math.sin(a)*r,Math.cos(a)*r)}const e=new T.ShapeGeometry(s);for(let i=0;i<4;i++)dizzy.add(new T.Mesh(e,m));g.add(dizzy)}
+    dizzy.visible=ko>.5;dizzy.position.set(0,.95,-.62);dizzy.children.forEach((o,i)=>{const a=t0*4.2+i*PI/2;o.position.set(Math.cos(a)*.52,Math.sin(a*2)*.05,Math.sin(a)*.52);o.rotation.y=-a+PI/2})}
    const going=pose=='swim'&&sp>.7?1:0;sw+=((going)-sw)*Math.min(1,dt*6);if(pose=='swim'){const s=Math.sin(t0*8),m=1-sw;b.position.set(0,sw*.88+Math.sin(t0*2.2)*.05,-sw*.75);b.rotation.set(sw*1.32,0,Math.sin(t0*4)*.12*sw);F[0].rotation.x=s*(.35+.25*sw);F[1].rotation.x=-s*(.35+.25*sw);const c=t0*4;A[0].rotation.set(-sw*(1.6+Math.sin(c)*1.5),0,-m*(1.1+Math.sin(t0*5)*.35));A[1].rotation.set(-sw*(1.6-Math.sin(c)*1.5),0,m*(1.1+Math.sin(t0*5)*.35));h.rotation.x=-sw*.95}else if(sw>.01)sw=0;
    if(hold[0]||hold[1]){b.updateWorldMatrix(true,false);rm.copy(b.matrixWorld).invert();for(const i of[0,1])if(hold[i]){rv.copy(hold[i]).applyMatrix4(rm).sub(A[i].position);const l=rv.length()||1;A[i].quaternion.setFromUnitVectors(rest[i],rv.divideScalar(l));A[i].scale.setScalar(Math.max(.7,Math.min(1.7,l/rl)))}}
    for(const f of live)f(t0,sp,air);

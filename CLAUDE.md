@@ -63,6 +63,7 @@ Start the game first, then run one in another terminal. They open a hidden Chrom
 - `node test/games.mjs`, `node test/gamesroom.mjs`, `node test/places.mjs`, `node test/roads.mjs`, `node test/globe.mjs`, `node test/beast.mjs`, `node test/art.mjs`, `node test/artjoin.mjs`, `node test/zero.mjs`, `node test/map.mjs`, `node test/unlocks.mjs`, `node test/petroom.mjs`: the planet
 - `node test/tunnel.mjs`: jumping into the tunnel, the fall, the far side, its caves and its ice, and all of it with a friend
 - `node test/feel.mjs`: walking speed, jumps, the view that comes round behind you, and slopes. `QUIET=1` in front makes it quick
+- `node test/snow.mjs` (or `alone`, `two`, `phone`): the Flipside's maps, zero gravity, launch pads and snowballs there
 - `node test/turn.mjs`: looking around while you walk, with a mouse and on a phone
 - `node test/back.mjs`: every way back out, deleting your own animals, and the tip about Shift
 - `node test/battle.mjs`, `node test/edit.mjs`, `node test/share.mjs`, `node test/world.mjs`: Unnatural Selection
