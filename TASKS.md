@@ -28,6 +28,7 @@ Ideas and basic gameplay.
 - [x] Add a drawing garden where New area 1 was. Files: public/hub/art.js (new), public/labs/labs.js, public/hub/ (world.js, main.js, map.js), public/shared/net.js, public/shared/alien.js, public/index.html, test/art.mjs
 - [x] Make the map something you click: every place takes you there, and friends show with their names. Files: public/hub/map.js, public/hub/main.js, public/index.html, test/map.mjs (new)
 - [x] Look around while you walk: dragging turns only the view, and you keep walking the same way. Files: public/hub/main.js (`way`, `turn` and one line in `walk`), test/turn.mjs (new)
+- [x] Better walking on the planet: plants never hide you, the view comes round behind you, no lost jumps, the same speed on slow computers, sliding along steep slopes. Files: public/hub/main.js, public/hub/batch.js (`SEE`), one line each in public/hub/world.js, flipside.js and starstruck.js, test/feel.mjs (new), test/turn.mjs, CLAUDE.md
 
 ## Shreehansolo
 Improving the gameplay, and the physics behind it.
