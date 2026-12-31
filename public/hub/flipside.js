@@ -141,6 +141,7 @@ function makeFlipside(H){const{P,at,keys,joy,Net,tone,noise,toast}=H,T=THREE,C=P
   const sg={L,x:F.x+x,z:F.z+z,h:L.h||{site:11,tower:19,wheel:21,dome:12,rails:9}[L.shape]};doors.push(L.page?{...front(L),h:L.h||12}:sg);
   if(L.shape=='plain')return;/* a calm, flat place, kept free for the next game */
   if(L.shape=='ages'){buildAges({T,g,C,P,V,R:seeded(1492),U,NOISE,add,std,lit,glow,vc,many,tubeG,k,anim,solid,L});return}
+  if(L.shape=='root'){buildRoot({T,g,C,P,V,R:seeded(47),U,NOISE,add,std,lit,glow,k,anim,solid,L,eye:at});return}
   if(L.shape=='site'){buildSite({T,g,C,add,std,lit,glow,lathe:P.lathe,tubeG,vc,merge:P.merge,paint:P.paint,anim,solids,doors:[],x:F.x+x,z:F.z+z,L});return}
   G.push(...k.fence(10,30,.3,[0],.34),...k.cone(2.4,9.8,.3),...k.cone(-2.4,9.8,.3),...k.crate(1.2,-7,.3,5.4,.4),...k.crate(.9,-6.9,1.5,5.4,.9,'#b0563f'),...k.crate(1,-7.9,.3,3.9,.1));solid(-7.3,4.9,1.3);
   if(L.shape=='tower')tower(g,k,G,solid);

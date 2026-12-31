@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Root of All Evil</title>
+<script src="../../shared/lab.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="plants.css">
+</head><body>
+<canvas id="gl" tabindex="0" aria-label="3D view. Drag to look around, scroll to zoom."></canvas>
+<header><h1>Root of All Evil</h1><nav aria-label="Sections"><button data-v="lab">Grow</button><button data-v="fly">Fly</button><button data-v="turf">Turf war</button><button data-v="zoo">Gallery</button></nav><button id="gfxb">Graphics</button><button id="sndb" aria-pressed="true">Sound</button></header>
+<div id="names" aria-hidden="true"></div><div id="news" role="status"></div><div id="boom" role="status" hidden></div>
+<div class="hud" id="hud"><div class="bars" id="bars"></div><p class="small mute">Every bar has to pass its middle mark.</p></div>
+<section class="panel st" id="lab" aria-label="Grow">
+ <div class="st"><h3 id="hname"></h3><div class="scroller" id="homes" role="group" aria-label="Habitat"></div><p class="mute small" id="hline"></p></div>
+ <div id="report" class="st" aria-live="polite"></div><hr>
+ <div class="tabs" id="tabs" role="group" aria-label="Part"></div><div id="opts"></div>
+ <div class="row stick"><button class="go" id="plant">Plant it</button><button id="undo">Undo</button><button id="rand">Surprise me</button></div>
+ <label class="small">Name<input type="text" id="pname" maxlength="28" autocomplete="off"></label>
+ <div id="seeds" class="st"></div><button id="fresh">Start over</button>
+</section>
+<section class="panel st" id="flyp" aria-label="Fly" hidden><h2>Fly</h2><p>You are a bee. Touch flowers to find new plants and pick up their pollen. Bring it to a <b>different</b> plant to make a seed with parts of both.</p><div id="flylist" class="st"></div></section>
+<section class="panel st" id="turf" aria-label="Turf war" hidden><div class="opts" role="group" aria-label="Who to fight"><button data-tm="climb" aria-pressed="true">Rivals</button><button data-tm="pals" aria-pressed="false">Friends</button></div><div id="climb" class="st"></div><div id="pals" class="st" hidden></div><hr><div class="st small"><p><b>How it works</b></p><p>Tap a tile next to your land to grow there. Tap a rival’s tile to attack it. Everything costs sap, and more land makes more sap.</p><p><b>Thorns</b> make one of your tiles hard to break. <b>Flowers</b> make extra sap and drop seedlings.</p><p>Cut a rival’s tiles off from their big plant and they wither. Blue springs give extra sap. The most land after two and a half minutes wins.</p></div></section>
+<section class="panel st" id="zoo" aria-label="Gallery" hidden><div class="row spread"><div><h2>Gallery</h2><p class="mute" id="zcount"></p></div><div class="row" role="group" aria-label="Which plants"><button data-zf="mine">Yours</button><button data-zf="pals">Friends’</button><button data-zf="real">Real plants</button></div></div><div id="zlist"></div></section>
+<div id="card" class="panel2" role="dialog" aria-label="Your plant" hidden></div>
+<div id="flyhud" hidden><div id="ftop" class="pill"></div><div id="fact"></div></div>
+<div id="thud" hidden><div id="tbar"></div><div id="ttime"></div><div id="tmsg" role="status"></div><div id="tools"><div id="sap"><i></i><b></b></div><button data-tool="spread" aria-pressed="true">Grow<small>1</small></button><button data-tool="thorn">Thorns<small>2</small></button><button data-tool="bloom">Flower<small>3</small></button><button data-tool="special" id="spb">Special<small>4</small></button></div><button id="tquit">Leave</button></div>
+<div id="joy" hidden aria-hidden="true"><i></i></div><div id="lift" hidden><button data-lift="1" aria-label="Up">↑</button><button data-lift="-1" aria-label="Down">↓</button></div>
+<button id="skip" hidden>Skip</button>
+<dialog id="dlg" aria-label="Plant"></dialog>
+<div id="wait"><h2>Planting the seeds</h2><p class="mute">Eight habitats, 47 real plants and one empty pot.</p></div>
+<script src="../../shared/player.js"></script><script src="../../shared/match.js"></script><script src="../../shared/three.min.js"></script>
+<script src="engine.js"></script><script src="plant.js"></script><script src="scene.js"></script><script src="fly.js"></script><script src="turf.js"></script><script src="friends.js"></script><script src="game.js"></script>
+</body></html>

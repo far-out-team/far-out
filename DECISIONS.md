@@ -61,3 +61,4 @@ Choices other people's code depends on. Add yours at the top as: date, name: wha
 - 2026-12-24: Progress is saved in each player's own browser. The server stores nothing. Old saves must keep working after every change.
 - 2026-12-24: `public/shared/carried.js` holds animals and progress brought from the first version. Don't change its "at" times, or old saves could replace newer ones.
 - From the start: Character names and wording are plain English.
+- 2026-12-31, vidhaan-jain: In Root of All Evil a plant lives if all six bars (`BARS` in `public/labs/plants/engine.js`) are 50 or more. When you change a part, an adaptation or a habitat, run `node test/plants.mjs rules`: all real plants must live at home, and no habitat may be impossible or free. A turf war runs on the host's computer only; everybody else gets the packed island (`pack` and `read` in `turf.js`) and sends their taps.

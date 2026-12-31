@@ -1,6 +1,6 @@
 # Far Out
 
-What it is: a free multiplayer browser game. You explore an alien planet with games inside: Unnatural Selection (build animals and fight with them), Universe in a tank (change the rules of space), Recipe for Disaster (cook, and cook against friends) and History Lab (change moments in history, together or as a race; its building is on the Flipside). Friends join a private room through a link.
+What it is: a free multiplayer browser game. You explore an alien planet with games inside: Unnatural Selection (build animals and fight with them), Universe in a tank (change the rules of space), Recipe for Disaster (cook, and cook against friends) and History Lab (change moments in history, together or as a race; its building is on the Flipside) and Root of All Evil (grow plants that survive, fly as a bee, fight turf wars; on the Flipside too). Friends join a private room through a link.
 Live game: https://play.far-out-game.workers.dev
 
 Built with: plain JavaScript, HTML and CSS, with Three.js for the 3D (already in `public/shared/three.min.js`). There is no build step. It needs Node 22.19 or newer (the game itself runs on 20, but the tests and publishing do not).
@@ -27,6 +27,7 @@ The work is split by kind, not by folder, so two people can need the same file. 
 - `public/labs/space/`: Universe in a tank
 - `public/labs/kitchen/`: Recipe for Disaster
 - `public/labs/history/`: History Lab. Its events are in `data/`, explained in `data/README.txt`
+- `public/labs/plants/`: Root of All Evil. `engine.js` has all rules, real plants and texts (it runs in Node too), `plant.js` draws a plant from its parts, `scene.js` the habitats, `fly.js` the bee, `turf.js` the turf war, `friends.js` playing it together, `game.js` the rest. Its building is `public/hub/root.js`
 - `public/hub/`, `public/index.html`: the planet you walk on. `public/labs/labs.js` is the list of places
 - `public/shared/`, `server.mjs`, `worker.js`: rooms, saving and going online. Every part uses `public/shared/`, so tell the group before changing it
 - `public/photos/`, `public/trailer/`: the public photo and video pages
@@ -58,6 +59,7 @@ For that person's Claude, and only when they ask: get the latest main, run the t
 
 Start the game first, then run one in another terminal. They open a hidden Chrome. On Windows it is found by itself; elsewhere set `CHROME` to where Chrome is.
 
+- `node test/plants.mjs`: Root of All Evil: its rules, growing, flying, turf wars, its door, two players, a challenge with somebody watching, a phone
 - `node test/history.mjs`: History Lab, alone, at its door, with two players, with somebody watching and on a phone
 - `node test/room.mjs` and `node test/tough.mjs`: private rooms. Run these after any change in `public/shared/`, `server.mjs` or `worker.js`
 - `node test/games.mjs`, `node test/gamesroom.mjs`, `node test/places.mjs`, `node test/roads.mjs`, `node test/globe.mjs`, `node test/beast.mjs`, `node test/art.mjs`, `node test/artjoin.mjs`, `node test/zero.mjs`, `node test/map.mjs`, `node test/unlocks.mjs`, `node test/petroom.mjs`: the planet
