@@ -100,7 +100,7 @@ function makeFlipside(H){const{P,at,keys,joy,Net,tone,noise,toast}=H,T=THREE,C=P
  },()=>{
   // the mouth of the tunnel, and what came out of it
   const k=digKit(T,P.paint,tubeG),G=[P.paint(P.lathe([[16.4,-1.2],[16,.12],[15.4,.3],[10,.3]],64),'#5b6cc0'),P.paint(P.lathe([[10.6,.28],[9.2,1],[5.3,1],[5,.8],[5,-3]],60),'#a9b8f0')];
-  for(let i=0;i<40;i++)if(i%2){const e=new T.RingGeometry(5.15,5.95,3,1,i/40*TAU,TAU/40);e.rotateX(-Math.PI/2);e.translate(0,1.02,0);G.push(P.paint(e,k.Y))}
+  for(let i=0;i<40;i++)if(i%2){const e=new T.RingGeometry(5.15,5.95,3,1,i/40*TAU,TAU/40);e.rotateX(-Math.PI/2);e.translate(0,1.02,0);G.push(P.paint(e,'#e4f3ff'))}
   // paths of flat stones to the places, and lamps on poles between them
   for(const s of FLIPSIDE){const[a,b]=s.at,d=Math.hypot(a,b);for(let r=17.6;r<d-flipR(s)-.5;r+=1.9){const w=Math.sin(r*2.3)*.45,x=a/d*r-b/d*w,z=b/d*r+a/d*w,e=new T.CylinderGeometry(.78+.16*Math.sin(r*5),.8,.24,9);e.translate(x,FLAND(x,z)+.03,z);G.push(P.paint(e,'#b9c8ff'))}}
   const bulbs=[];const ways=FLIPSIDE.map(s=>s.at).sort((p,q)=>Math.atan2(...p)-Math.atan2(...q));for(let i=0;i<ways.length;i++){const s=ways[i],q=ways[(i+1)%ways.length];let a=Math.atan2(s[0],s[1]),b=Math.atan2(q[0],q[1]);b=a+Math.atan2(Math.sin(b-a),Math.cos(b-a));a=(a+b)/2;const x=Math.sin(a)*14.6,z=Math.cos(a)*14.6;G.push(...k.striped([x,.2,z],[x,4.4,z],.11,8,'#e8eeff','#e8eeff'));const e=new T.SphereGeometry(.36,14,10);e.translate(x,4.7,z);bulbs.push(e);solids.push([x+F.x,z+F.z,.25]);glow('#ffe6b0',4,land,x,4.7,z,.4)}
@@ -137,11 +137,12 @@ function makeFlipside(H){const{P,at,keys,joy,Net,tone,noise,toast}=H,T=THREE,C=P
  const front=L=>{const[x,z]=L.at,tn=Math.atan2(-x,-z),fx=Math.sin(tn),fz=Math.cos(tn),q=L.door||flipR(L)-5;return{L,x:F.x+x+fx*q,y:F.y+.5,z:F.z+z+fz*q,fx,fz}};
  // ---- the building sites. Nobody knows yet what they will be
  function site(L,i){const[x,z]=L.at,g=new T.Group,tn=Math.atan2(-x,-z),y=.2,k=digKit(T,P.paint,tubeG),G=[],PI=Math.PI,s=Math.sin(tn),c=Math.cos(tn),solid=(a,b,r)=>solids.push([F.x+x+a*c+b*s,F.z+z-a*s+b*c,r]);g.position.set(x,y,z);g.rotation.y=tn;land.add(g);
-  {const q=flipR(L);add(P.lathe([[q+.4,-2.4],[q,.1],[q-.6,.3],[0,.3]],L.r?90:56),std(L.shape=='plain'?'#4a62ac':['#4a5fae','#6a5cb8','#3f78b8','#5a4fa8','#4a6cc0'][i],.9),g).castShadow=false}
+  {const q=flipR(L);add(P.lathe([[q+.4,-2.4],[q,.1],[q-.6,.3],[0,.3]],L.r?90:56),std('#4a68b8',.9),g).castShadow=false}
   const sg={L,x:F.x+x,z:F.z+z,h:L.h||{site:11,tower:19,wheel:21,dome:12,rails:9}[L.shape]};doors.push(L.page?{...front(L),h:L.h||12}:sg);
   if(L.shape=='plain')return;/* a calm, flat place, kept free for the next game */
-  if(L.shape=='ages'){buildAges({T,g,C,P,V,R:seeded(1492),U,NOISE,add,std,lit,glow,vc,many,tubeG,k,anim,solid,L});return}
-  if(L.shape=='root'){buildRoot({T,g,C,P,V,R:seeded(47),U,NOISE,add,std,lit,glow,k,anim,solid,L,eye:at});return}
+  const ICED=()=>frosted({T,g,C,P,V,U,NOISE,add,std,lit,glow,vc,many,tubeG,k,anim,solid,L,kit,gem,clumps});
+  if(L.shape=='ages'){buildAges({...ICED(),R:seeded(1492)});return}
+  if(L.shape=='root'){buildRoot({...ICED(),R:seeded(47),eye:at});return}
   if(L.shape=='site'){buildSite({T,g,C,add,std,lit,glow,lathe:P.lathe,tubeG,vc,merge:P.merge,paint:P.paint,anim,solids,doors:[],x:F.x+x,z:F.z+z,L});return}
   G.push(...k.fence(10,30,.3,[0],.34),...k.cone(2.4,9.8,.3),...k.cone(-2.4,9.8,.3),...k.crate(1.2,-7,.3,5.4,.4),...k.crate(.9,-6.9,1.5,5.4,.9,'#b0563f'),...k.crate(1,-7.9,.3,3.9,.1));solid(-7.3,4.9,1.3);
   if(L.shape=='tower')tower(g,k,G,solid);
@@ -226,9 +227,9 @@ function makeFlipside(H){const{P,at,keys,joy,Net,tone,noise,toast}=H,T=THREE,C=P
 
  // ---- launch pads
  const pads=FLIPADS.map(([x,z])=>({x:F.x+x,z:F.z+z,y:F.y+FLAND(x,z)}));
- function launch(){const G=[],L=[];for(const p of pads){const y=p.y-F.y,e=P.lathe([[1.9,-.6],[1.9,.16],[1.55,.28],[1.4,.2],[0,.16]],36),r=new T.TorusGeometry(1.1,.06,8,40);e.translate(p.x-F.x,y,p.z-F.z);G.push(P.paint(e,'#e4553a'));r.rotateX(Math.PI/2);r.translate(p.x-F.x,y+.28,p.z-F.z);L.push(r);
-   const b=add(new T.CylinderGeometry(1.15,1.3,5,30,1,true),beamMat,land,p.x-F.x,y+2.5,p.z-F.z,0);b.renderOrder=2}add(P.merge(G),vc(.4),land);add(P.merge(L),lit('#e6f564',1.7),land,0,0,0,0)}
- const beamMat=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{t:U},vertexShader:'varying vec2 v;varying float f;void main(){v=uv;vec4 q=modelViewMatrix*vec4(position,1.);f=abs(dot(normalize(normalMatrix*normal),normalize(-q.xyz)));gl_Position=projectionMatrix*q;}',fragmentShader:'varying vec2 v;varying float f;uniform float t;void main(){float s=.5+.5*sin(v.y*30.-t*7.);gl_FragColor=vec4(vec3(.85,1.,.35),(1.-v.y)*(1.-v.y)*(.10+.16*s)*f*f);}'});
+ function launch(){const G=[],L=[];for(const p of pads){const y=p.y-F.y,e=P.lathe([[1.9,-.6],[1.9,.16],[1.55,.28],[1.4,.2],[0,.16]],36),r=new T.TorusGeometry(1.1,.06,8,40);e.translate(p.x-F.x,y,p.z-F.z);G.push(P.paint(e,'#3f7cf0'));r.rotateX(Math.PI/2);r.translate(p.x-F.x,y+.28,p.z-F.z);L.push(r);
+   const b=add(new T.CylinderGeometry(1.15,1.3,5,30,1,true),beamMat,land,p.x-F.x,y+2.5,p.z-F.z,0);b.renderOrder=2}add(P.merge(G),vc(.4),land);add(P.merge(L),lit('#bfeaff',1.6),land,0,0,0,0)}
+ const beamMat=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{t:U},vertexShader:'varying vec2 v;varying float f;void main(){v=uv;vec4 q=modelViewMatrix*vec4(position,1.);f=abs(dot(normalize(normalMatrix*normal),normalize(-q.xyz)));gl_Position=projectionMatrix*q;}',fragmentShader:'varying vec2 v;varying float f;uniform float t;void main(){float s=.5+.5*sin(v.y*30.-t*7.);gl_FragColor=vec4(vec3(.45,.85,1.),(1.-v.y)*(1.-v.y)*(.10+.16*s)*f*f);}'});
 
  // ---- somebody who works here
  const SAY=['You came through the middle? Most people leave their stomach there.','This is the Flipside. Everything here grows out of the rock, very slowly.','There are three ways down into the caves. They all meet.','Some crystals sing when you walk past. I do not know who taught them.','The pool froze over last night. Go on, it holds.','We are building the tallest building ever. We lost count of the floors.','The rollercoaster is nearly ready. We only miss some of the rails.','Jump back in the hole when you want to go home.'];
