@@ -39,7 +39,7 @@ function makeSnow(H){const{P,at,Net,tone,noise,toast,flip,others,muted}=H,T=THRE
    for(const s of flip.solids)if(Math.hypot(b.p.x-s[0],b.p.z-s[1])<s[2]&&(s[2]>6||b.p.y<(s[3]??flip.ground(b.p.x,-99,b.p.z)+Math.max(3,s[2]*2.4)))){splat(b);return true}}
   return(b.t+=dt)>5}
 
- const say=()=>{const L=H.touch?'':' (Q)',m=out>0?'Knocked out':'Throw a snowball'+L;for(const b of H.buttons){const w=b.dataset.short?(out>0?'Out':'Snow'):m;if(b.textContent!=w)b.textContent=w;const no=String(out>0);if(b.getAttribute('aria-disabled')!=no)b.setAttribute('aria-disabled',no)}};say();
+ const say=()=>{const L=H.touch?'':' (Q)',m=out>0?'Knocked out':'Throw a snowball'+L;for(const b of H.buttons){const w=b.dataset.short?(out>0?'Out':'Snow'):m;if(b.textContent!=w)b.textContent=w;/* not on a ride */const v=out>0||H.can()?'':'hidden';if(b.style.visibility!=v)b.style.visibility=v;const no=String(out>0);if(b.getAttribute('aria-disabled')!=no)b.setAttribute('aria-disabled',no)}};say();
  return{throw:toss,balls,get out(){return out>0},get safe(){return safe>0},get score(){return score},
   // what a friend sent
   hear(id,s){if(performance.now()-beat>1500&&beat){/* you were in a game: what flew meanwhile is over */seen.clear();kos.clear();beat=0}const was=seen.get(id),L=s.s||[],last=L.length?L[L.length-1][0]:0;if(was==null)seen.set(id,last);else if(last>was){seen.set(id,last);const o=others.get(id);if(flip.on&&s.w==flip.L.id&&!muted.has(id))for(const b of L)if(b[0]>was){add(b,id);o?.a?.play('throw',.4);const k=near(b[1],b[3]);if(k>.05)noise(.2,.08*k,1100)}}
