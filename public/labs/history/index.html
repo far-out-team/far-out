@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>History Lab</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="history.css"><script src="../../shared/lab.js"></script></head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="The walk through time. Move with W A S D or the arrow keys, drag to look around."></canvas>
+<div id="over"></div>
+<div id="brand" class="hud"><h2>History Lab</h2><p id="who"></p></div>
+<div id="top" class="hud"><button id="worldb" aria-pressed="false" hidden>World map</button><button id="eventsb" aria-pressed="false">Events</button><button id="meetb">Together</button><button id="snd" aria-pressed="true">Sound</button></div>
+<section id="card" class="paper cut hud" aria-live="polite" hidden></section>
+<div id="toast" aria-live="polite"></div>
+<section id="legend" class="cut hud" hidden></section>
+<section id="sheet" class="paper cut hud" hidden></section>
+<section id="pick" class="paper cut hud" hidden></section>
+<div id="bar" class="hud">
+ <div id="now"><b id="year"></b></div>
+ <button id="prev" aria-label="Back in time">◀</button>
+ <div id="track"><div id="line"><i id="fill"></i></div><div id="ticks"></div><input id="scrub" type="range" min="0" max="4000" value="0" step="1" aria-label="Time controller"></div>
+ <button id="next" class="go" aria-label="Ahead in time">▶</button>
+</div>
+<div id="crew" hidden><i role="status"></i><button data-e="wave">Wave</button><button data-e="cheer">Cheer</button><button data-e="dance">Dance</button></div>
+<section id="race" class="cut"><div id="rq" role="status"></div><b id="rc"></b><div class="rt"><span id="rn"></span><button id="rx">Quit</button></div><ol id="rb"></ol></section>
+<div id="stick" class="hud" aria-hidden="true"><i></i></div><button id="jump" class="hud">Jump</button>
+<div id="wipe"><div><h2 id="wt"></h2><p id="wp"></p></div></div>
+<main id="start" class="paper cut">
+ <h1>History Lab</h1>
+ <p>Walk through time. At every big event, choose what happens. Then walk ahead and see how the world turns out.</p>
+ <div class="pickc"><span>Your skin</span><div id="skins" role="group" aria-label="Skin colour"></div></div>
+ <div class="pickc"><span>Your coat</span><div id="coats" role="group" aria-label="Coat colour"></div></div>
+ <button id="go" class="go">Start at the beginning</button>
+ <p id="how"></p>
+</main>
+<script src="../../shared/three.min.js"></script><script src="../../shared/alien.js"></script><script src="../../shared/player.js"></script><script src="../../shared/match.js"></script><script src="props.js"></script><script src="land.js"></script><script src="map.js"></script>
+<script src="data/list.js"></script><script src="data/a.js"></script><script src="data/b.js"></script><script src="data/c.js"></script><script src="data/d.js"></script>
+<script src="world.js"></script><script src="friends.js"></script><script src="game.js"></script>
+</body></html>

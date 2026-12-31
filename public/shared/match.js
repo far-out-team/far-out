@@ -34,7 +34,7 @@
    Inside Claude this uses the page's live room. On an ordinary website browsers connect to each other directly.
    Add ?net=tabs to the address to test with two tabs of one browser. */
 (()=>{
- const LETTERS='BCDFGHJKLMNPQRSTVWXZ',GAMES=['animals','kitchen','space'],topSearch=(()=>{try{return window.parent.location.search}catch{return location.search}})(),enc=new TextEncoder,size=o=>enc.encode(JSON.stringify(o)).length;
+ const LETTERS='BCDFGHJKLMNPQRSTVWXZ',GAMES=['animals','kitchen','space','history'],topSearch=(()=>{try{return window.parent.location.search}catch{return location.search}})(),enc=new TextEncoder,size=o=>enc.encode(JSON.stringify(o)).length;
  const text=(v,n)=>String(v??'').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').slice(0,n),code4=v=>text(v,12).toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
  // Objects handed to the planet's page are rebuilt there, since a lab is a separate document.
  const native=o=>{let J=JSON;try{if(window.parent!==window&&window.parent.claude)J=window.parent.JSON}catch{}return J.parse(JSON.stringify(o))};
@@ -119,5 +119,5 @@
  const top=()=>{try{return window.parent.location}catch{return location}};
  window.Match={watch,stand,watched(game){const w=planet().WATCH;if(!w||w.game!=game||Date.now()-w.at>60000)return'';planet().WATCH=null;return code4(w.code)},open(game,f){const l=lobby(game);l.subs.add(f);call(f,l.list);return()=>l.subs.delete(f)},host,join,quick,available:async()=>!!await reach()&&(!window.ONLINE||!!window.ONLINE.room),
   invite(game,code){const u=top();return window.ONLINE||window.claude?.use||!/^https?:/.test(u.protocol)?'':u.href.split('#')[0]+'#'+game+'-'+code.toLowerCase()},
-  invited(game){const d=duel();if(d&&d.game==game)return d.code;try{const m=top().hash.match(/^#(animals|kitchen|space)-([a-z]{4})$/i);if(m&&m[1].toLowerCase()==game){top().hash=window.ONLINE?.room?'room-'+window.ONLINE.room:'';return m[2].toUpperCase()}}catch{}return''}};
+  invited(game){const d=duel();if(d&&d.game==game)return d.code;try{const m=top().hash.match(/^#(animals|kitchen|space|history)-([a-z]{4})$/i);if(m&&m[1].toLowerCase()==game){top().hash=window.ONLINE?.room?'room-'+window.ONLINE.room:'';return m[2].toUpperCase()}}catch{}return''}};
 })();

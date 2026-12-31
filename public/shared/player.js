@@ -31,7 +31,7 @@
   window.Player={get ready(){return up.ready},get me(){return up.me},signIn:()=>up.signIn(),publish:(g,o)=>up.publish(g,o),patch:o=>up.patch(o),people:()=>up.people(),old:()=>up.old(),enter:(n,w)=>up.enter(n,w),signOut:()=>up.signOut(),share:(g,o)=>up.share(g,o),get record(){return up.record},
    onChange:f=>hold(up.onChange(f)),board:f=>hold(up.board(f)),shelves:(g,f)=>hold(up.shelves(g,f)),sync(g,o){const s=up.sync(g,o);hold(s.stop);return s}};return}
 
- const GAMES=['planet','animals','kitchen','space'],text=(v,n)=>String(v??'').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
+ const GAMES=['planet','animals','kitchen','space','history'],text=(v,n)=>String(v??'').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
  const plain=o=>JSON.parse(JSON.stringify(o)),ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
  const key=g=>{if(!GAMES.includes(g))throw new TypeError('Unknown game: '+g);return g};
  // An account holds one main player and up to seven more. slot says which one is playing here: '' is the main one, null is not chosen yet.

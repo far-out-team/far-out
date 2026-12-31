@@ -15,7 +15,7 @@ const Net=(()=>{
   v:Array.isArray(d.v)?[S(d.v[0],40),S(d.v[1],12),S(d.v[2],4),N(d.v[3],0,1e15)]:null,r:Array.isArray(d.r)?[S(d.r[0],40),S(d.r[1],4),d.r[2]?1:0,N(d.r[3],0,1e15)]:null,
   g:Array.isArray(d.g)&&/^(hoops|stars|bop)$/.test(d.g[0])?[d.g[0],N(d.g[1],1,2e9)|0,N(d.g[2],0,999),d.g[3]==2?2:1]:null,b:Array.isArray(d.b)?[N(d.b[0],0,20),N(d.b[1],1,30),N(d.b[2],0,20),N(d.b[3],0,40),N(d.b[4],0,40),N(d.b[5],0,40),Math.abs(N(d.b[6],0,1e9))|0,Math.abs(N(d.b[7],0,5))|0,Math.abs(N(d.b[8],0,5))|0]:null}};
  const put=(id,d)=>{const c=clean(d);if(c&&(peers.has(id)||peers.size<40)){c.at=Date.now();peers.set(id,c);seen.set(id,performance.now())}};
- const code=()=>{const h=(/^#(animals|kitchen|space)-[a-z]{4}$/i.test(location.hash)?'':location.hash).replace('#','').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);return h||'plaza'};
+ const code=()=>{const h=(/^#(animals|kitchen|space|history)-[a-z]{4}$/i.test(location.hash)?'':location.hash).replace('#','').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);return h||'plaza'};
  async function start(first,onStatus){status=onStatus;me=first;
   if(window.ONLINE||window.claude?.use){const r=await(window.ONLINE||window.claude).use('room').catch(()=>null);if(!r){status('alone');return}
    room=r;mode='room';send=()=>r.presence({n:me.n,l:me.l,p:me.p,w:me.w||'',c:me.c||null,e:me.e||null,v:me.v||null,r:me.r||null,m:me.m||null,t:me.t||null,j:me.j?[...me.j.slice(0,4),Date.now(),me.j[5]]:null,h:me.h||null,g:me.g||null,b:me.b||null,z:me.z||null,d:me.d||null}).catch(e=>{if(!warned){warned=true;console.warn('Couldn’t send to other players',e)}});

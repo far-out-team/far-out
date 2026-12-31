@@ -53,17 +53,17 @@ function buildTunnel(K){const{T,g,C,add,std,lit,glow,lathe,tubeG,vc,merge,paint,
  const w=W(0,12);doors.push({L:K.L,x:w[0],z:w[1],y:TUNNEL.Y+.3,fx:Math.sin(TUNNEL.tn),fz:Math.cos(TUNNEL.tn)})}
 
 // ---- how high the land on the Flipside is, measured from its middle
-const FLAND=(()=>{const N=(x,z)=>fb(x*.03+40,z*.03+7);return(x,z)=>{const r=Math.hypot(x,z);let h=N(x,z)*8-3+fb(x*.09+3,z*.09)*1.4;
+const flipR=s=>s.r||11,FLAND=(()=>{const N=(x,z)=>fb(x*.03+40,z*.03+7);return(x,z)=>{const r=Math.hypot(x,z);let h=N(x,z)*8-3+fb(x*.09+3,z*.09)*1.4;
   /* soft steps, like a beach after the tide */{const q=h/1.5,i=Math.floor(q);h=lerp(h,(i+sst(.25,.75,q-i))*1.5,.6)}
-  h+=sst(90,122,r)*(10+fb(x*.04+2,z*.04)*30);h=CAVERN.land(x,z,lerp(0,h,sst(15,30,r)));for(const s of FLIPSIDE)h=lerp(.2,h,sst(12.5,21,Math.hypot(x-s.at[0],z-s.at[1])));return ICE.land(x,z,h)}})();
+  h+=sst(90,122,r)*(10+fb(x*.04+2,z*.04)*30);h=CAVERN.land(x,z,lerp(0,h,sst(15,30,r)));for(const s of FLIPSIDE)h=lerp(.2,h,sst(flipR(s)+1.5,flipR(s)+(s.r?8:10),Math.hypot(x-s.at[0],z-s.at[1])));return ICE.land(x,z,h)}})();
 
 /* H: {P, at, keys, joy, touch, calm, Net, others, tone, noise, toast, speak(o,text,s), place(el,...), tag(class), body(), yaw(), pitch(), dist(), playing(), stop(), swap(on), drop(vx,vy,vz), leap(vx,vy,vz), away(), arrive(x,y,z,yaw), turn(face, yaw)} */
 function makeFlipside(H){const{P,at,keys,joy,Net,tone,noise,toast}=H,T=THREE,C=P.C,V=(...a)=>new T.Vector3(...a),L=TUNNEL?.L,F=FLIP,B=F.y-F.H/* the height of the core */,U={value:0},fogU={c:{value:new T.Color},d:{value:.012},y:{value:0}};
  let dark=0,sc=null,on=false,ride=null,t=0,steps=null,todo=null,land=null,shaft=null,sun=null,sky=null,lamp=null,hemi=null,orb=null,caves=null,rink=null,pit=null,roomNow='',seen={},npc=null,flipT=0,hint=0;
  const solids=[],seats=[],tops=[],inner=[],doors=[],signs=[],anim=[],squashed=[],glows=[];
- const S=FLIPSIDE.map(s=>[F.x+s.at[0],F.z+s.at[1]]),RIM=F.y+1;
+ const S=FLIPSIDE.map(s=>[F.x+s.at[0],F.z+s.at[1],flipR(s)+.2]),RIM=F.y+1;
  // under: you are in the caves, or down in one of the open ramps. y = -99 asks for the ground you stand on
- let under=false;const ground=(x,y,z)=>{const a=x-F.x,b=z-F.z,q=Math.hypot(a,b);if(q<10.6)return rim(q,y,RIM,F.y+.3);let h=F.y+FLAND(a,b);const c=CAVERN.at(a,b);if(c.d>0&&(c.open||(y==-99?under:y<(F.y+c.top+h)/2)))return F.y+c.y;if(c.d<=0&&under&&y==-99)return-1e3;{const i=ICE.ground(a,b);if(i!=null)return F.y+i}if(q<15)h=Math.max(h,F.y+.3);for(const s of S)if(Math.hypot(x-s[0],z-s[1])<11.2)h=Math.max(h,F.y+.5);return h};
+ let under=false;const ground=(x,y,z)=>{const a=x-F.x,b=z-F.z,q=Math.hypot(a,b);if(q<10.6)return rim(q,y,RIM,F.y+.3);let h=F.y+FLAND(a,b);const c=CAVERN.at(a,b);if(c.d>0&&(c.open||(y==-99?under:y<(F.y+c.top+h)/2)))return F.y+c.y;if(c.d<=0&&under&&y==-99)return-1e3;{const i=ICE.ground(a,b);if(i!=null)return F.y+i}if(q<15)h=Math.max(h,F.y+.3);for(const s of S)if(Math.hypot(x-s[0],z-s[1])<s[2])h=Math.max(h,F.y+.5);return h};
  const NOISE='float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){return ns(p)*.55+ns(p*2.1+7.)*.29+ns(p*4.3+3.)*.16;}\n',END='\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}';
  // how wide the shaft is at a height: narrow in the rock, a hall of crystals, and the cave around the core
  const CAVE=44,wide=y=>{const a=Math.abs(y);if(a<CAVE)return Math.max(7,Math.sqrt(CAVE*CAVE-a*a));return lerp(5.2,7,sst(F.H,F.H-9,a))+7*sst(66,76,a)*sst(100,92,a)};
@@ -73,7 +73,7 @@ function makeFlipside(H){const{P,at,keys,joy,Net,tone,noise,toast}=H,T=THREE,C=P
  const add=(g,m,p,x=0,y=0,z=0,sh=1)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=!!sh;p.add(o);return o},tubeG=(p,r,n=12,s=7)=>new T.TubeGeometry(new T.CatmullRomCurve3(p.map(q=>V(...q))),n,r,s);
  let gt=null;const glow=(c,s,p,x=0,y=0,z=0,a=.8)=>{if(!gt){const e=document.createElement('canvas');e.width=e.height=64;const q=e.getContext('2d'),g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,'#ffffff80');g.addColorStop(1,'#fff0');q.fillStyle=g;q.fillRect(0,0,64,64);gt=new T.CanvasTexture(e)}const o=new T.Sprite(new T.SpriteMaterial({map:gt,color:C(c),blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:a}));o.scale.setScalar(s);o.position.set(x,y,z);p.add(o);return o};
  const M=new T.Matrix4,Q=new T.Quaternion,E=new T.Euler,many=(geo,mat,n,f,p,cols,sh=0)=>{if(sh)SEE.through(mat);const o=new T.InstancedMesh(geo,mat,n);let k=0;for(let i=0;i<n*12&&k<n;i++){const q=f(k);if(!q)continue;const[x,y,z,s,rx=0,ry=0,rz=0,sy=s]=q;o.setMatrixAt(k,M.compose(V(x,y,z),q.q||Q.setFromEuler(E.set(rx,ry,rz)),V(s,sy,s)));if(cols)o.setColorAt(k,C(cols[k%cols.length]).multiplyScalar(cols.k||1));k++}o.count=k;o.frustumCulled=false;o.castShadow=!!sh;o.receiveShadow=!!sh;p.add(o);return o};
- const free=(x,z,g=1)=>{const r=Math.hypot(x,z),q=CAVERN.ramp(x,z);return r>17+g&&!(q&&q.s<q.m.len+1.6+g&&Math.abs(q.u)<CAVERN.W+.6+g)&&ICE.d(x,z)<-3-g&&FLIPSIDE.every(s=>{const[a,b]=s.at,l=a*a+b*b,k=clamp((x*a+z*b)/l);/* off the sites and the paths */return Math.hypot(x-a,z-b)>12+g&&Math.hypot(x-a*k,z-b*k)>.9+g})},spot=(r0,r1,g)=>{const a=R()*TAU,r=Math.sqrt(lerp(r0*r0,r1*r1,R())),x=Math.cos(a)*r,z=Math.sin(a)*r;return free(x,z,g)?[x,z]:null};
+ const free=(x,z,g=1)=>{const r=Math.hypot(x,z),q=CAVERN.ramp(x,z);return r>17+g&&!(q&&q.s<q.m.len+1.6+g&&Math.abs(q.u)<CAVERN.W+.6+g)&&ICE.d(x,z)<-3-g&&FLIPSIDE.every(s=>{const[a,b]=s.at,l=a*a+b*b,k=clamp((x*a+z*b)/l);/* off the sites and the paths */return Math.hypot(x-a,z-b)>flipR(s)+1+g&&Math.hypot(x-a*k,z-b*k)>.9+g})},spot=(r0,r1,g)=>{const a=R()*TAU,r=Math.sqrt(lerp(r0*r0,r1*r1,R())),x=Math.cos(a)*r,z=Math.sin(a)*r;return free(x,z,g)?[x,z]:null};
  const kit=crystalKit(T,P,R),clumps=[7,5,8].map(kit.cluster),gem=kit.mat({vertexColors:true}),mouthGem=kit.mat({color:C('#2f8bff')}),beam=kit.mat({vertexColors:true,transparent:true,opacity:.9},.05);
  const caveSteps=[()=>{caves=buildCaves({T,C,P,U,R:seeded(808),V,group:pit,F,vc,std,lit,add,many,glow,tubeG,anim,solids:inner,gem,clumps,NOISE,END,at,one:kit.one,beam,sing:()=>kit.mat()});caves.steps.forEach((q,i)=>steps.splice(i,0,q))}];
  const BUILD=[()=>{
@@ -98,7 +98,7 @@ function makeFlipside(H){const{P,at,keys,joy,Net,tone,noise,toast}=H,T=THREE,C=P
   const k=digKit(T,P.paint,tubeG),G=[P.paint(P.lathe([[16.4,-1.2],[16,.12],[15.4,.3],[10,.3]],64),'#5b6cc0'),P.paint(P.lathe([[10.6,.28],[9.2,1],[5.3,1],[5,.8],[5,-3]],60),'#a9b8f0'),...k.fence(9.6,32,.75,FLIPSIDE.map(s=>Math.atan2(s.at[0],s.at[1])),.3)];
   for(let i=0;i<40;i++)if(i%2){const e=new T.RingGeometry(5.15,5.95,3,1,i/40*TAU,TAU/40);e.rotateX(-Math.PI/2);e.translate(0,1.02,0);G.push(P.paint(e,k.Y))}
   // paths of flat stones to the five sites, and lamps on poles between them
-  for(const s of FLIPSIDE){const[a,b]=s.at,d=Math.hypot(a,b);for(let r=17.6;r<d-11.5;r+=1.9){const w=Math.sin(r*2.3)*.45,x=a/d*r-b/d*w,z=b/d*r+a/d*w,e=new T.CylinderGeometry(.78+.16*Math.sin(r*5),.8,.24,9);e.translate(x,FLAND(x,z)+.03,z);G.push(P.paint(e,'#b9c8ff'))}}
+  for(const s of FLIPSIDE){const[a,b]=s.at,d=Math.hypot(a,b);for(let r=17.6;r<d-flipR(s)-.5;r+=1.9){const w=Math.sin(r*2.3)*.45,x=a/d*r-b/d*w,z=b/d*r+a/d*w,e=new T.CylinderGeometry(.78+.16*Math.sin(r*5),.8,.24,9);e.translate(x,FLAND(x,z)+.03,z);G.push(P.paint(e,'#b9c8ff'))}}
   const bulbs=[];for(let i=0;i<5;i++){const s=FLIPSIDE[i].at,q=FLIPSIDE[(i+1)%5].at;let a=Math.atan2(s[0],s[1]),b=Math.atan2(q[0],q[1]);b=a+Math.atan2(Math.sin(b-a),Math.cos(b-a));a=(a+b)/2;const x=Math.sin(a)*14.6,z=Math.cos(a)*14.6;G.push(...k.striped([x,.2,z],[x,4.4,z],.11,8,'#fff4e4','#ff8f7a'));const e=new T.SphereGeometry(.36,14,10);e.translate(x,4.7,z);bulbs.push(e);solids.push([x+F.x,z+F.z,.25]);glow('#ffe6b0',4,land,x,4.7,z,.4)}
   add(P.merge(G),vc(.7,{side:T.DoubleSide}),land);add(P.merge(bulbs),lit('#fff3cf',1.5),land,0,0,0,0);
   // a light from below
@@ -133,10 +133,13 @@ function makeFlipside(H){const{P,at,keys,joy,Net,tone,noise,toast}=H,T=THREE,C=P
   npc=makeForeman()}];
  const SUN=V(.62,.17,.77).normalize(),D=V(0,0,0),A=V(0,0,0),UP=V(0,1,0);
 
- // ---- the five building sites. Nobody knows yet what they will be
+ // ---- where you walk into a game that stands here. It is known before the place is built
+ const front=L=>{const[x,z]=L.at,tn=Math.atan2(-x,-z),fx=Math.sin(tn),fz=Math.cos(tn),q=L.door||flipR(L)-5;return{L,x:F.x+x+fx*q,y:F.y+.5,z:F.z+z+fz*q,fx,fz}};
+ // ---- the building sites. Nobody knows yet what they will be
  function site(L,i){const[x,z]=L.at,g=new T.Group,tn=Math.atan2(-x,-z),y=.2,k=digKit(T,P.paint,tubeG),G=[],PI=Math.PI,s=Math.sin(tn),c=Math.cos(tn),solid=(a,b,r)=>solids.push([F.x+x+a*c+b*s,F.z+z-a*s+b*c,r]);g.position.set(x,y,z);g.rotation.y=tn;land.add(g);
-  add(P.lathe([[11.4,-2.4],[11,.1],[10.4,.3],[0,.3]],56),std(['#4a5fae','#6a5cb8','#3f78b8','#5a4fa8','#4a6cc0'][i],.9),g).castShadow=false;
-  const sg={L,x:F.x+x,z:F.z+z,h:{site:11,tower:19,wheel:21,dome:12,rails:9}[L.shape]};doors.push(sg);
+  {const q=flipR(L);add(P.lathe([[q+.4,-2.4],[q,.1],[q-.6,.3],[0,.3]],L.r?90:56),std(['#4a5fae','#6a5cb8','#3f78b8','#5a4fa8','#4a6cc0'][i],.9),g).castShadow=false}
+  const sg={L,x:F.x+x,z:F.z+z,h:L.h||{site:11,tower:19,wheel:21,dome:12,rails:9}[L.shape]};doors.push(L.page?{...front(L),h:L.h||12}:sg);
+  if(L.shape=='ages'){buildAges({T,g,C,P,V,R:seeded(1492),U,NOISE,add,std,lit,glow,vc,many,tubeG,k,anim,solid,L});return}
   if(L.shape=='site'){buildSite({T,g,C,add,std,lit,glow,lathe:P.lathe,tubeG,vc,merge:P.merge,paint:P.paint,anim,solids,doors:[],x:F.x+x,z:F.z+z,L});return}
   G.push(...k.fence(10,30,.3,[0],.34),...k.cone(2.4,9.8,.3),...k.cone(-2.4,9.8,.3),...k.crate(1.2,-7,.3,5.4,.4),...k.crate(.9,-6.9,1.5,5.4,.9,'#b0563f'),...k.crate(1,-7.9,.3,3.9,.1));solid(-7.3,4.9,1.3);
   if(L.shape=='tower')tower(g,k,G,solid);
@@ -270,7 +273,7 @@ function makeFlipside(H){const{P,at,keys,joy,Net,tone,noise,toast}=H,T=THREE,C=P
  function enter(quiet){if(on||!L)return;on=true;H.stop();H.swap(true);Net.set({w:L.id});if(!quiet)H.arrive(F.x+7,RIM,F.z+4,0)}
  function leave(quiet){depth.hidden=true;document.body.classList.remove('fall');ride=null;if(!on)return;on=false;H.swap(false);Net.set({w:''});if(!quiet)H.arrive(TUNNEL.x+Math.sin(TUNNEL.tn)*7.3,TUNNEL.TOP,TUNNEL.z+Math.cos(TUNNEL.tn)*7.3,TUNNEL.tn+Math.PI)}
  const jump=(X,Z)=>({text:'Jump into the tunnel',go(){const a=Math.atan2(X-at.x,Z-at.z),d=Math.hypot(X-at.x,Z-at.z);const v=Math.min(25,d*3.1);H.leap(Math.sin(a)*v,7.5,Math.cos(a)*v)}});
- return{enter,leave,ground,get solids(){return under?inner:solids},seats,get under(){return under},get caves(){return caves},get rink(){return rink},skate:(...q)=>on&&!ride&&rink?rink.skate(...q):null,stance:(...q)=>on&&!ride&&rink?rink.stance(...q):false,falling:o=>o.y<F.y-3&&Math.hypot(o.x-F.x,o.z-F.z)<5.3,hold,eye,tops,pads:[],doors,step,view,pose,get L(){return L},get on(){return on},get riding(){return!!ride},get ride(){return ride},get sc(){return sc||P.sc},get ready(){return!!todo&&!todo.length},get foreman(){return npc},water:(x,z)=>on&&CAVERN.water(x-F.x,z-F.z)?F.y+CAVERN.level:null,squash(){},
+ return{enter,leave,front,ground,get solids(){return under?inner:solids},seats,get under(){return under},get caves(){return caves},get rink(){return rink},skate:(...q)=>on&&!ride&&rink?rink.skate(...q):null,stance:(...q)=>on&&!ride&&rink?rink.stance(...q):false,falling:o=>o.y<F.y-3&&Math.hypot(o.x-F.x,o.z-F.z)<5.3,hold,eye,tops,pads:[],doors,step,view,pose,get L(){return L},get on(){return on},get riding(){return!!ride},get ride(){return ride},get sc(){return sc||P.sc},get ready(){return!!todo&&!todo.length},get foreman(){return npc},water:(x,z)=>on&&CAVERN.water(x-F.x,z-F.z)?F.y+CAVERN.level:null,squash(){},
   // the friend is here and may be falling: then stand at the edge
   beside(o){if(this.falling(o))return[F.x+7,RIM,F.z+4];if(o.y>F.y-3)return null;/* in the caves: a step to the side, not into the rock */const[x,z]=CAVERN.inside(o.x-F.x+1.2,o.z-F.z+.6,.9);under=true;return[F.x+x,o.y+.3,F.z+z]},
   near(){if(!L||ride)return null;if(on)return Math.hypot(at.x-F.x,at.z-F.z)<9.6&&at.y>RIM-1?jump(F.x,F.z):null;return Math.hypot(at.x-TUNNEL.x,at.z-TUNNEL.z)<9.6&&at.y>TUNNEL.TOP-1&&at.y<TUNNEL.TOP+6?jump(TUNNEL.x,TUNNEL.z):null},
@@ -278,7 +281,7 @@ function makeFlipside(H){const{P,at,keys,joy,Net,tone,noise,toast}=H,T=THREE,C=P
     if(on){const d=Math.hypot(at.x-F.x,at.z-F.z);if(d>F.R+60||at.y<F.y-200||at.y>F.y+200){leave(1);return}/* somebody was sent to a place on the planet */if(d<5.2&&at.y<RIM-3)fall(-1,vy);else if(d>F.R&&!under){at.x=F.x+(at.x-F.x)*F.R/d;at.z=F.z+(at.z-F.z)*F.R/d}}
     else{const d=Math.hypot(at.x-TUNNEL.x,at.z-TUNNEL.z);if(d<5.2&&at.y<TUNNEL.TOP-3&&at.y>-60&&!H.away())fall(1,vy);else if(d<44)learn(5)}}
    below(dt);if(npc)foreman(dt);if(rink)rink.tick(t,dt,on&&!ride&&!under);if(doors.length&&!signs.length)for(const d of doors){const e=H.tag('sign'),b=document.createElement('b'),s=document.createElement('span');b.textContent=d.L.name;e.append(b,s);signs.push({d,e,s})}
-   for(const s of signs){const d=Math.hypot(at.x-s.d.x,at.z-s.d.z),m=d<16?s.d.L.line:Math.round(d)+' m';H.place(s.e,s.d.x,F.y+s.d.h,s.d.z,0,on&&!ride&&!under?90:0);if(s.s.textContent!=m)s.s.textContent=m}},
+   for(const s of signs){const d=Math.hypot(at.x-s.d.x,at.z-s.d.z),m=d<16?s.d.L.line:Math.round(d)+' m';H.place(s.e,s.d.L.page?F.x+s.d.L.at[0]:s.d.x,F.y+s.d.h,s.d.L.page?F.z+s.d.L.at[1]:s.d.z,0,on&&!ride&&!under?90:0);if(s.s.textContent!=m)s.s.textContent=m}},
   render(s,dt){if(!learn(12)){if(!ride){veil.style.background='#0b1236';veil.classList.add('wait')}return}if(!ride&&veil.classList.contains('wait'))flash('#1c0718');
    const me=H.body().g;if(me.parent!==sc)sc.add(me);U.value=s;const cam=P.cam,y=cam.position.y-B,falling=ride&&!ride.hop,deep=y<F.H-6;for(const f of anim)f(s);sky.position.copy(cam.position);{const c=!falling&&under?sst(-3,-12,at.y-F.y):0;dark+=(c-dark)*Math.min(1,dt*3.5)}land.visible=falling?!deep||y>40:!(under&&at.y<F.y-13.4&&cam.position.y<F.y-9);pit.visible=!falling&&(under||CAVERN.mouths.some(m=>Math.hypot(cam.position.x-F.x-m.x,cam.position.z-F.z-m.z)<75));for(const o of pit.children)if(o.material!==caves.rock)o.visible=under||Math.hypot(at.x-F.x,at.z-F.z)>0&&CAVERN.mouths.some(m=>Math.hypot(at.x-F.x-m.x-m.dx*m.len,at.z-F.z-m.z-m.dz*m.len)<24);sc.fog.color.copy(C('#5a88dc')).lerp(C('#0a2350'),dark);sc.fog.density=lerp(.0037,.017,dark);shaft.visible=falling||Math.hypot(cam.position.x-F.x,cam.position.z-F.z)<30;sky.visible=falling?!deep||y>0:land.visible||cam.position.y>F.y-14;
    // the air has the colour of the layer you are in

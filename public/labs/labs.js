@@ -3,15 +3,16 @@
    1. put its page in labs/<id>/index.html and load ../../shared/lab.js first in its <head>
    2. give an entry here an id, name, line, page, place [x, z] and shape
    duel names the match two people can play there. Give it only to a lab that calls Match.invited() when it opens.
+   col is its column in the lobby's list of matches won, and wins the name of that number in what the game publishes ('wins' if left out).
    r is how far its grounds reach (11 if left out) and k makes the building bigger.
    road: 1 is a road from the landing spot, 2 a dashed one. short is what a game's sign says from far away.
    Shapes: 'museum' (hub/museum.js), 'globe' (hub/globe.js), 'pot', 'site' (a building site) and 'plot' (a fenced piece of ground), for places still to come.
    Places without a page are part of the planet itself: 'wardrobe' (hub/closet.js), 'park' (hub/park.js) 'music' (hub/music.js), 'art' (hub/art.js) 'field' (hub/games.js) and 'stars' (hub/starstruck.js).
    room marks one you go into like a lab. sky marks the gate to the island in space. dig marks the tunnel to the other side (hub/flipside.js). */
 const LABS=[
- {id:'animals',name:'Unnatural Selection',line:'Build an animal that survives',short:'Build an animal',page:'labs/animals/index.html',duel:'Animal fight',at:[10,-80],r:31,road:1,shape:'museum',glow:'#8dff9a'},
- {id:'space',name:'Universe in a tank',line:'Change the rules of space and watch',short:'Play with space',page:'labs/space/index.html',duel:'Copy that world',at:[0,76],r:16,k:1.45,road:1,shape:'globe',glow:'#8fb8ff'},
- {id:'kitchen',name:'Recipe for Disaster',line:'Throw things in, see what you made',short:'Cook something strange',page:'labs/kitchen/index.html',duel:'Cook-off',at:[-100,1],r:30,k:3.4,road:1,shape:'pot',glow:'#ffb04a'},
+ {id:'animals',name:'Unnatural Selection',line:'Build an animal that survives',short:'Build an animal',page:'labs/animals/index.html',duel:'Animal fight',col:'Animals',wins:'w',at:[10,-80],r:31,road:1,shape:'museum',glow:'#8dff9a'},
+ {id:'space',name:'Universe in a tank',line:'Change the rules of space and watch',short:'Play with space',page:'labs/space/index.html',duel:'Copy that world',col:'Space',at:[0,76],r:16,k:1.45,road:1,shape:'globe',glow:'#8fb8ff'},
+ {id:'kitchen',name:'Recipe for Disaster',line:'Throw things in, see what you made',short:'Cook something strange',page:'labs/kitchen/index.html',duel:'Cook-off',col:'Cooking',at:[-100,1],r:30,k:3.4,road:1,shape:'pot',glow:'#ffb04a'},
  {id:'wardrobe',name:'Dressing room',line:'Try on outfits, hats and wings',room:true,at:[69,-53],shape:'wardrobe',glow:'#ff8fc8'},
  {id:'park',name:'Playground',line:'Super slides, swings and a pool',at:[47,57],r:27,shape:'park',glow:'#2fc4d8'},
  {id:'music',name:'Music garden',line:'Play the plants, dance with friends',at:[-80,-70],r:17,shape:'music',glow:'#c98aff'},
@@ -24,10 +25,12 @@ const LABS=[
 const FLIP={x:-300,y:140,z:-300,H:140,R:94};
 const FLIPSIDE=[
  {id:'flip1',name:'The tallest building ever',line:'Under construction',at:[0,-68],shape:'tower',glow:'#7cc4ff'},
- {id:'flip2',name:'New area 1',line:'Coming soon',at:[57,-32],shape:'wheel',glow:'#ff8f7a'},
+ {id:'history',flip:1,name:'History Lab',line:'Change one moment and watch the world after it',short:'Change history',page:'labs/history/index.html',duel:'Race through time',col:'History',at:[30,-36],r:27,door:22,h:62,shape:'ages',glow:'#ff8f7a'},
  {id:'flip3',name:'New area 2',line:'Coming soon',at:[52,37],shape:'dome',glow:'#5fd0c0'},
  {id:'flip4',name:'Rollercoaster',line:'Under construction',at:[-46,43],shape:'rails',glow:'#b48cf0'},
  {id:'flip5',name:'New area 3',line:'Coming soon',at:[-60,-30],shape:'site',glow:'#f2dc55'}];
+// A game on the Flipside has flip:1 and a page there. door is how far from its middle you walk in, h how high its sign hangs. Its building is a shape in hub/flipside.js.
+const EVERY=[...LABS,...FLIPSIDE.filter(l=>l.page)];
 /* The frozen pool on the Flipside where you skate (hub/rink.js), measured from its middle: r is how wide the ice is. */
 const RINK={at:[25,61],r:13.5};
 /* The caves under the Flipside (hub/caves.js), measured from its middle too. Points are [x, height, z], and 0 is the ground.
