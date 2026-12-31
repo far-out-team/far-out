@@ -25,7 +25,8 @@ const LABS=[
 const FLIP={x:-300,y:140,z:-300,H:140,R:94};
 const FLIPSIDE=[
  {id:'flip1',name:'The tallest building ever',line:'Under construction',at:[0,-68],shape:'tower',glow:'#7cc4ff'},
- {id:'history',flip:1,name:'History Lab',line:'Change one moment and watch the world after it',short:'Change history',page:'labs/history/index.html',duel:'Race through time',col:'History',at:[30,-36],r:27,door:22,h:62,shape:'ages',glow:'#ff8f7a'},
+ {id:'history',flip:1,name:'History Lab',line:'Change one moment and watch the world after it',short:'Change history',page:'labs/history/index.html',duel:'Race through time',col:'History',at:[30,-36],r:27,door:22,h:62,shape:'ages',glow:'#ff8f7a',
+  map:'<g stroke="#5a2a63" stroke-width="6" stroke-linejoin="round"><path d="M-120 118L-92 58H92L120 118Z" fill="#e6b072"/><path d="M-74 58V4H74V58Z" fill="#c8503c"/><path d="M-52 58V4M-18 58V4M18 58V4M52 58V4" stroke="#fff4e4" stroke-width="11"/><path d="M-62 4V-44H-46V-34H-30V-44H-10V-34H10V-44H30V-34H46V-44H62V4Z" fill="#8f86b8"/><path d="M-40-36V-100H40V-36Z" fill="#b0503f"/><circle cy="-68" r="25" fill="#fff4e4"/><path d="M0-68V-84M0-68L11-60" stroke-linecap="round"/><path d="M-24-102H24L5-122 24-142H-24L-5-122Z" fill="#ffd55a"/><path d="M-26 118V74Q0 48 26 74V118Z" fill="#ff8f7a"/></g>'},
  {id:'flip3',name:'New area 2',line:'Coming soon',at:[52,37],shape:'dome',glow:'#5fd0c0'},
  {id:'flip4',name:'Rollercoaster',line:'Under construction',at:[-46,43],shape:'rails',glow:'#b48cf0'},
  {id:'flip5',name:'New area 3',line:'Coming soon',at:[-60,-30],shape:'site',glow:'#f2dc55'}];
